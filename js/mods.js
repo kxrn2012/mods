@@ -114,66 +114,58 @@ window.KXRN.mods = [
         "version": "b1.3",
         "date": "2026-12-08",
         "notes": [
-          "Added a Ko-fi link to the credits, and the GitHub link now opens the KXRN mods site. Auto-update still comes from GitHub Releases.",
-          "Hid the Debug tab in the camera settings; its values are fixed to the defaults.",
-          "The camera settings tabs are now spaced evenly across the row.",
-          "Lowered the launcher window's minimum height from 650 to 610."
+          "Optimizations and improvements"
         ]
       },
       {
         "version": "b1.2",
         "date": "2026-12-08",
         "notes": [
-          "The launcher no longer unpacks its program files into a new temporary folder on every start: each version is unpacked once and reused.",
-          "Auto-update now replaces the downloaded EXE itself and keeps the previous version if the new one fails to start."
+          "Optimizations and improvements"
         ]
       },
       {
         "version": "b1.1",
         "date": "2026-12-08",
         "notes": [
-          "Holding the fire button keeps shooting, and the firing motion of supported weapons is 1.3x faster. Claire's custom handgun repeats in three-round bursts.",
-          "The ammo HUD appears as soon as you switch weapons, and Steve's and Wesker's weapon icons are fixed.",
-          "Slot machines in the Battle Game casino are excluded from bloom, and the left stick dead zone now defaults to 10.",
-          "A hat now flies off only once when you destroy a hatted zombie's head."
+          "Hold to keep firing, faster weapon firing",
+          "Optimizations and improvements"
         ]
       },
       {
         "version": "b1.0",
         "date": "2026-12-08",
         "notes": [
-          "First public release on GitHub.",
-          "The launcher checks for a new version when you start the game, verifies its size and hash, then updates itself.",
-          "Added YouTube, Discord and GitHub links to the credits."
+          "First public release",
+          "Automatic updates",
+          "Optimizations and improvements"
         ]
       },
       {
         "version": "0.27.147",
         "date": "2026-12-08",
         "notes": [
-          "Removed the automatic head turn toward enemies, keeping cutscene gaze and vertical aiming.",
-          "Camera, aiming, controller input and lighting now run inside the game, so the launcher no longer polls it constantly.",
-          "Field of view is adjustable from 40 to 90 degrees in 1-degree steps, and the camera speed settings share one tab.",
-          "Korean patch downloads resume after an interruption."
+          "Adjustable field of view (FOV)",
+          "Optimizations and improvements"
         ]
       },
       {
         "version": "0.27.142",
         "date": "2026-12-07",
         "notes": [
-          "New launcher design in Korean, Japanese and English, picked from the Windows language on first start.",
-          "Builds a Korean ISO from the Japanese one without touching the original, and lists it in PCSX2 with its Korean title and flag.",
-          "Use an existing PCSX2 or install a new portable one; a single controller is mapped automatically."
+          "New launcher design in Korean, Japanese and English",
+          "Build a Korean version from the Japanese ISO",
+          "Automatic PCSX2 setup and controller mapping",
+          "Optimizations and improvements"
         ]
       },
       {
         "version": "0.27.126",
         "date": "2026-12-06",
         "notes": [
-          "Added color grading, film grain and light bloom, including distant lights such as street lamps, torches and candles.",
-          "Redrew the bowgun and shotgun reticles.",
-          "New options screen background and a Return to Title entry.",
-          "The first camera angle after loading a game or starting a battle is now consistent."
+          "Color grading, film grain and light bloom",
+          "Improved bowgun and shotgun reticles",
+          "Optimizations and improvements"
         ]
       }
     ],

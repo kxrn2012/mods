@@ -84,7 +84,9 @@
   function viewHome() {
     // featured mods at the top of Home, in the order listed in js/featured.js (edited with admin.html)
     const featured = (window.KXRN_FEATURED || []).map(modOf).filter(Boolean);
-    const releases = allReleases().slice(0, 5);
+    // newest 5, at most 3 per mod (one busy mod must not fill the whole list)
+    const perMod = new Map();
+    const releases = allReleases().filter(r => { const n = (perMod.get(r.mod) || 0) + 1; perMod.set(r.mod, n); return n <= 3; }).slice(0, 5);
     const mods = D.mods.slice().sort(byUpdated);
 
     app.innerHTML = `
