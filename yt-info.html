@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>KXRN video info</title>
+</head>
+<body style="margin:0;background:#000">
+<div id="p"></div>
+<script>
+/* Helper for the local admin page: reports a YouTube video's length to the page that framed it.
+   The admin page runs from file://, where YouTube refuses to load its player (error 153), so it asks this page instead. */
+(function () {
+  var id = new URLSearchParams(location.search).get('v') || '';
+  function send(o) { o.kxrnYt = id; parent.postMessage(o, '*'); }
+  if (!/^[\w-]{11}$/.test(id)) { send({ error: 'id' }); return; }
+  window.onYouTubeIframeAPIReady = function () {
+    var tries = 0;
+    var pl = new YT.Player('p', {
+      host: 'https://www.youtube-nocookie.com', videoId: id, width: 320, height: 180,
+      playerVars: { autoplay: 0, controls: 0 },
+      events: {
+        onReady: function () {
+          (function poll() {
+            var d = pl.getDuration();
+            if (d > 0 || ++tries > 20) send({ duration: d || 0 }); else setTimeout(poll, 250);
+          })();
+        },
+        onError: function (e) { send({ error: e.data }); }
+      }
+    });
+  };
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function () { send({ error: 'api' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

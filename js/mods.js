@@ -2,7 +2,7 @@
    Korean text: js/mods.ko.js. Featured order: js/featured.js. */
 window.KXRN.mods = [
   {
-    "slug": "cvx-third-person",
+    "slug": "veronica_reworked",
     "title": "Veronica RE:Worked",
     "heroTitle": "Veronica RE:Worked",
     "game": "cvx",
@@ -61,10 +61,11 @@ window.KXRN.mods = [
       }
     ],
     "art": {
-      "src": "assets/mods/cvx-third-person/key.jpg"
+      "src": "assets/mods/veronica_reworked/key.jpg"
     },
     "video": {
       "title": "Veronica RE:Worked",
+      "duration": "16:09",
       "id": "SStExnIb1yg",
       "url": "https://www.youtube.com/watch?v=SStExnIb1yg"
     },
@@ -129,6 +130,9 @@ window.KXRN.mods = [
           "First internal camera rig prototype"
         ]
       }
+    ],
+    "aliases": [
+      "cvx-third-person"
     ]
   },
   {

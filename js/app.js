@@ -9,6 +9,8 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const gameOf = id => D.games.find(g => g.id === id);
   const modOf = slug => D.mods.find(m => m.slug === slug);
+  // a mod's old address names (`aliases`, kept when the address name is changed in admin.html)
+  const modByAlias = slug => D.mods.find(m => (m.aliases || []).includes(slug));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dot = iso => iso.replace(/-/g, '.');
   const human = iso => T('date', iso);
@@ -239,7 +241,11 @@
   /* ----- Mod details ----- */
   function viewDetail(slug, target) {
     const m = modOf(slug);
-    if (!m) return viewNotFound();
+    if (!m) {
+      const moved = modByAlias(slug);
+      if (moved) { location.replace('#mod-' + moved.slug + (target ? '--' + target : '')); return; }
+      return viewNotFound();
+    }
     const g = gameOf(m.game);
     const wip = m.status === 'wip';
     const i = D.mods.indexOf(m);
@@ -332,7 +338,7 @@
           <section class="dsec" id="s-video">
             ${head('video', T('sec.video'))}
             <div class="video grain" data-video>
-              ${Art.render(m.screenshots[0] || m.art, m.video.title)}
+              ${m.video.id ? ytThumb(m.video.id, m.video.title) : Art.render(m.screenshots[0] || m.art, m.video.title)}
               <button type="button" class="video__play" data-play aria-label="${esc(T('video.play', m.video.title))}"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
               <div class="video__cap"><span>${esc(m.video.title)}</span><span class="mono">${m.video.duration ? esc(m.video.duration) + ' · ' : ''}YouTube</span></div>
             </div>
@@ -464,6 +470,13 @@
     }, { rootMargin: '-35% 0px -60% 0px' });
     ids.forEach(id => { const el = document.getElementById('s-' + id); if (el) io.observe(el); });
     onCleanup(() => io.disconnect());
+  }
+
+  // YouTube's own thumbnail: the full-HD one when the video has it (YouTube answers a missing one with a 120 px grey image), else the 480 px one
+  function ytThumb(id, title) {
+    const base = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/';
+    const fallback = `if(!this.dataset.f){this.dataset.f=1;this.src='${base}hqdefault.jpg'}`;
+    return `<img src="${base}maxresdefault.jpg" alt="${esc(title)}" decoding="async" onload="if(this.naturalWidth<=120){${fallback}}" onerror="${fallback}">`;
   }
 
   // With a YouTube id: play in the page (https) or open YouTube in a new tab (file://, where YouTube refuses embeds).
