@@ -126,6 +126,7 @@
           <a href="#" data-ext="youtube" class="cta reveal"><span class="mono">${T('cta.youtube.k')}</span><strong>YouTube</strong><span>${T('cta.youtube')}</span><i class="cta__arr">↗</i></a>
           <a href="#" data-ext="github" class="cta reveal"><span class="mono">${T('cta.github.k')}</span><strong>GitHub</strong><span>${T('cta.github')}</span><i class="cta__arr">↗</i></a>
           <a href="#" data-ext="nexus" class="cta reveal"><span class="mono">${T('cta.nexus.k')}</span><strong>Nexus Mods</strong><span>${T('cta.nexus')}</span><i class="cta__arr">↗</i></a>
+          <a href="#" data-ext="kofi" class="cta reveal"><span class="mono">${T('cta.kofi.k')}</span><strong>Ko-fi</strong><span>${T('cta.kofi')}</span><i class="cta__arr">↗</i></a>
         </div>
       </section>
     </div>`;

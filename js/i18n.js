@@ -46,6 +46,7 @@
       'cta.youtube.k': 'Watch', 'cta.youtube': 'Mod showcases and gameplay',
       'cta.github.k': 'Download', 'cta.github': 'Releases and version history',
       'cta.nexus.k': 'Archive', 'cta.nexus': 'Mod pages, files and endorsements',
+      'cta.kofi.k': 'Support', 'cta.kofi': 'Buy me a coffee to back new mods',
 
       'mods.eyebrow': 'Catalog', 'mods.title': 'Mods',
       'mods.aside': n => `Every project in one place — released mods and work in progress, across ${n} games.`,
@@ -125,6 +126,7 @@
       'cta.youtube.k': '시청', 'cta.youtube': '모드 소개와 플레이 영상',
       'cta.github.k': '다운로드', 'cta.github': '릴리스와 버전 기록',
       'cta.nexus.k': '아카이브', 'cta.nexus': '모드 페이지, 파일, 추천(Endorse)',
+      'cta.kofi.k': '후원', 'cta.kofi': '커피 한 잔으로 새 모드 제작 응원하기',
 
       'mods.eyebrow': '카탈로그', 'mods.title': '모드',
       'mods.aside': n => `출시한 모드와 개발 중인 프로젝트를 한곳에 모았습니다. 게임 ${n}종.`,
