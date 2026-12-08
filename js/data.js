@@ -10,7 +10,8 @@ window.KXRN = {
       discord:  { label: 'Discord',    url: 'https://discord.gg/C95UwpKAPz', real: true },
       youtube:  { label: 'YouTube',    url: 'https://www.youtube.com/@kxrn2012', real: true },
       github:   { label: 'GitHub',     url: 'https://github.com/kxrn2012', real: true },
-      nexus:    { label: 'Nexus Mods', url: 'https://www.nexusmods.com/profile/kxrn/mods', real: true }
+      nexus:    { label: 'Nexus Mods', url: 'https://www.nexusmods.com/profile/kxrn/mods', real: true },
+      kofi:     { label: 'Ko-fi',      url: 'https://ko-fi.com/kxrn2012', real: true }
     }
   },
 
