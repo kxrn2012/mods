@@ -181,7 +181,8 @@
   try { lang = localStorage.getItem(KEY) || ''; } catch (_) { lang = ''; }
   if (!STR[lang]) lang = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
 
-  const base = window.KXRN.mods;
+  // Mods hidden in the admin (hidden: true) stay in js/mods.js but never reach the site views.
+  const base = window.KXRN.mods.filter(m => !m.hidden);
   const baseGames = window.KXRN.games;
 
   // Korean overrides: arrays follow mods.js order; changelog notes are keyed by version; missing = English.
