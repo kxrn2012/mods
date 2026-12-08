@@ -103,10 +103,10 @@
       'nav.primary': '주 메뉴', 'nav.mobile': '모바일 메뉴', 'brand.aria': 'KXRN 홈',
       'menu.open': '메뉴', 'menu.close': '닫기',
       'lang.aria': '언어',
-      'footer.about': 'Resident Evil 시리즈를 중심으로 만든 모드와 프로젝트입니다. 다운로드는 GitHub Releases에서, 문의와 지원은 Discord에서 받습니다.',
+      'footer.about': '바이오하자드 시리즈를 중심으로 만든 모드와 프로젝트입니다. 다운로드는 GitHub Releases에서, 문의와 지원은 Discord에서 받습니다.',
       'footer.site': '사이트', 'footer.elsewhere': '외부 링크',
       'footer.copy': '© 2026 KXRN · Mod Releases',
-      'footer.legal': 'Resident Evil 및 관련 명칭은 CAPCOM CO., LTD.의 상표입니다. 게임 관련 상표와 저작권은 각 권리자에게 있습니다.',
+      'footer.legal': '바이오하자드 및 관련 명칭은 CAPCOM CO., LTD.의 상표입니다. 게임 관련 상표와 저작권은 각 권리자에게 있습니다.',
       'lb.aria': '스크린샷 보기', 'lb.close': '닫기 ✕', 'lb.closeAria': '닫기',
       'lb.prev': '이전 스크린샷', 'lb.next': '다음 스크린샷',
 
@@ -182,6 +182,7 @@
   if (!STR[lang]) lang = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
 
   const base = window.KXRN.mods;
+  const baseGames = window.KXRN.games;
 
   // Korean overrides: arrays follow mods.js order; changelog notes are keyed by version; missing = English.
   function localize(m) {
@@ -224,6 +225,7 @@
     lang = next;
     if (save) { try { localStorage.setItem(KEY, lang); } catch (_) { /* storage blocked: keep for this visit only */ } }
     window.KXRN.mods = base.map(localize);
+    window.KXRN.games = baseGames.map(g => lang !== 'en' && g[lang] ? Object.assign({}, g, { name: g[lang] }) : g);
     applyStatic();
   }
 

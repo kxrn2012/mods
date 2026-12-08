@@ -2,11 +2,11 @@
    Arrays follow js/mods.js order; changelog notes are keyed by version; missing = English. */
 window.KXRN_KO = {
   "crosshair-requiem": {
-    "tagline": "Resident Evil Requiem에 RE2 스타일 크로스헤어를. Instant Focus는 선택.",
+    "tagline": "바이오하자드 레퀴엠에 RE2 스타일 크로스헤어를. Instant Focus는 선택.",
     "summary": "무기별로 적용되는 RE2 스타일 크로스헤어와 중앙 점, 선택형 Instant Focus.",
     "description": [
-      "Crosshair Requiem은 Resident Evil Requiem의 크로스헤어를 무기별 RE2 스타일 크로스헤어와 중앙 점으로 바꾸는 모드입니다. Instant Focus는 선택해서 켤 수 있습니다.",
-      "Resident Evil 시리즈는 같은 RE 엔진을 쓰지만 작품마다 크로스헤어 디자인과 조준 방식이 다릅니다. 이 모드는 화면 가운데에 고정된 점을 그리는 대신 게임 자체 조준 시스템과 함께 동작합니다. 조준 포커스가 완전히 잡히면 원래 조준선이 RE2 스타일 크로스헤어와 중앙 점으로 바뀝니다.",
+      "Crosshair Requiem은 바이오하자드 레퀴엠의 크로스헤어를 무기별 RE2 스타일 크로스헤어와 중앙 점으로 바꾸는 모드입니다. Instant Focus는 선택해서 켤 수 있습니다.",
+      "바이오하자드 시리즈는 같은 RE 엔진을 쓰지만 작품마다 크로스헤어 디자인과 조준 방식이 다릅니다. 이 모드는 화면 가운데에 고정된 점을 그리는 대신 게임 자체 조준 시스템과 함께 동작합니다. 조준 포커스가 완전히 잡히면 원래 조준선이 RE2 스타일 크로스헤어와 중앙 점으로 바뀝니다.",
       "무기에 따라 십자형, X자형, T자형 조준선이 적용되어, Requiem 무기의 개성은 살리면서 익숙한 조준감을 줍니다."
     ],
     "features": [
@@ -41,7 +41,7 @@ window.KXRN_KO = {
       },
       {
         "title": "직접 설치",
-        "text": "또는 압축 파일 안의 reframework 폴더를 Resident Evil Requiem 게임 폴더에 풀어 넣습니다."
+        "text": "또는 압축 파일 안의 reframework 폴더를 바이오하자드 레퀴엠 게임 폴더에 풀어 넣습니다."
       }
     ],
     "changelog": {
@@ -54,7 +54,7 @@ window.KXRN_KO = {
     "tagline": "X로 하던 컷신 스킵을 Y로 — 아이콘까지 함께.",
     "summary": "컷신 스킵 버튼을 X에서 Y로 옮기고 화면 표시도 맞춰 바꿉니다. nonRT·RT 버전 모두 지원.",
     "description": [
-      "REbind Skip: Y는 Resident Evil 2의 컷신 스킵 버튼을 X에서 Y로 바꾸고, 화면에 뜨는 스킵 아이콘도 함께 바꿉니다.",
+      "REbind Skip: Y는 바이오하자드 RE:2의 컷신 스킵 버튼을 X에서 Y로 바꾸고, 화면에 뜨는 스킵 아이콘도 함께 바꿉니다.",
       "스킵 입력을 게임 안에서 바꾸기 때문에 어떤 버튼 프롬프트 모드와도 함께 쓸 수 있습니다. 스킵이 위쪽 버튼으로 옮겨 가고, 호환되는 프롬프트 모드는 알맞은 아이콘을 자동으로 보여 줍니다. 예를 들어 PlayStation 스타일 프롬프트에서는 네모 대신 세모가 표시됩니다.",
       "바뀌는 것은 컷신 스킵 동작과 그 아이콘뿐입니다. X와 Y를 통째로 맞바꾸지 않으며 다른 조작에는 영향을 주지 않습니다. nonRT와 RT 버전 모두에서 동작합니다."
     ],
@@ -97,7 +97,7 @@ window.KXRN_KO = {
     "tagline": "애슐리의 모든 의상에 갑옷의 방어력을.",
     "summary": "어떤 의상을 입어도 애슐리가 갑옷의 방어 효과를 유지합니다. 갑옷 교체용 의상 모드를 바꿔 낄 필요가 없습니다.",
     "description": [
-      "Ashley Armor EveryWEAR는 Resident Evil 4에서 애슐리의 모든 의상에 갑옷의 방어 효과를 부여합니다.",
+      "Ashley Armor EveryWEAR는 바이오하자드 RE:4에서 애슐리의 모든 의상에 갑옷의 방어 효과를 부여합니다.",
       "어떤 옷을 입어도 갑옷 효과가 적용되므로, 원하는 의상 모드를 설치하고 언제든 갈아입을 수 있습니다. 갑옷 교체용 의상 모드를 바꾸려고 게임을 껐다 켤 필요가 없습니다.",
       "REFramework v1.5.9.1, RE4 게임 버전 1.5.9.0(Steam 빌드 22377325)에서 테스트했습니다."
     ],
@@ -127,7 +127,7 @@ window.KXRN_KO = {
     "install": [
       {
         "title": "모드 풀기",
-        "text": "압축 파일을 Resident Evil 4 게임 폴더에 풀어 넣습니다."
+        "text": "압축 파일을 바이오하자드 RE:4 게임 폴더에 풀어 넣습니다."
       },
       {
         "title": "또는 Fluffy Mod Manager 사용",
@@ -148,12 +148,12 @@ window.KXRN_KO = {
     }
   },
   "re2-crosshair-re4": {
-    "tagline": "Resident Evil 4 대부분의 무기에 RE2 스타일 크로스헤어와 중앙 점을. 레이저 사이트 무기 포함.",
+    "tagline": "바이오하자드 RE:4 대부분의 무기에 RE2 스타일 크로스헤어와 중앙 점을. 레이저 사이트 무기 포함.",
     "summary": "레이저 사이트 무기를 포함한 대부분의 무기에 RE2 스타일 크로스헤어와 중앙 점.",
     "description": [
-      "Resident Evil 시리즈는 작품마다 조준 방식과 조준선 UI가 조금씩 다르고, 그 차이는 Resident Evil 4를 다른 RE 엔진 작품과 번갈아 할 때 가장 크게 느껴집니다.",
+      "바이오하자드 시리즈는 작품마다 조준 방식과 조준선 UI가 조금씩 다르고, 그 차이는 바이오하자드 RE:4를 다른 RE 엔진 작품과 번갈아 할 때 가장 크게 느껴집니다.",
       "RE2 Crosshair는 RE4의 조준선을 RE2 스타일에 맞게 고칩니다. 무기와 조준 상태에 따라 RE2 스타일 조준선과 중앙 점을 자연스럽게 보여 주며, 특히 다루기 어려웠던 일부 권총 조준선은 완전히 교체했습니다.",
-      "RE 엔진 Resident Evil 작품을 오가도 같은 조준감을 유지할 수 있습니다."
+      "RE 엔진 바이오하자드 작품을 오가도 같은 조준감을 유지할 수 있습니다."
     ],
     "features": [
       {
@@ -187,7 +187,7 @@ window.KXRN_KO = {
     "install": [
       {
         "title": "메인 모드 풀기",
-        "text": "압축 파일을 Resident Evil 4 게임 폴더에 풀어 넣습니다. Fluffy Mod Manager도 지원합니다."
+        "text": "압축 파일을 바이오하자드 RE:4 게임 폴더에 풀어 넣습니다. Fluffy Mod Manager도 지원합니다."
       },
       {
         "title": "라이플 지원 (선택)",
@@ -243,7 +243,7 @@ window.KXRN_KO = {
     "summary": "탄약 종류를 바꾸는 무기에서도 무한 탄약 표시가 제대로 나옵니다. nonRT·RT 버전 모두 지원.",
     "description": [
       "그동안 무한 탄약 모드는 많이 나왔지만, GM 79나 강화 프레임을 단 SLS 60처럼 다른 탄약을 쓰는 무기에서는 무한 표시가 제대로 나온 적이 없었습니다. REal Infinite Ammo는 이 오래된 빈틈을 메웁니다.",
-      "Resident Evil 2의 모든 총(DLC 총 포함)을 지원하며, Instant Focus를 선택해서 켤 수 있습니다.",
+      "바이오하자드 RE:2의 모든 총(DLC 총 포함)을 지원하며, Instant Focus를 선택해서 켤 수 있습니다.",
       "직접 설치만 지원하며 Fluffy Mod Manager로는 설치할 수 없습니다. 다른 무한 탄약 모드나 크로스헤어 모드와 함께 쓰면 안 됩니다."
     ],
     "features": [
@@ -342,7 +342,7 @@ window.KXRN_KO = {
   },
   "simplehp-overlay-re4": {
     "tagline": "숫자면 충분합니다. 스코프 줌도 지원.",
-    "summary": "Resident Evil 4의 적 체력을 숫자로. 스코프로 볼 때도 위치가 정확히 맞습니다.",
+    "summary": "바이오하자드 RE:4의 적 체력을 숫자로. 스코프로 볼 때도 위치가 정확히 맞습니다.",
     "description": [
       "SimpleHP Overlay는 적의 현재 체력과 최대 체력을 머리 위(또는 지정한 위치)에 간단한 글자로 보여 줘서, 전투 중에 적 체력을 한눈에 확인할 수 있게 합니다.",
       "스코프 감지 기능이 있어, 배율 스코프로 조준할 때는 위치를 따로 보정해 체력 글자가 어긋나지 않습니다. 스코프를 쓰는 동안 오버레이를 숨길 수도 있습니다.",
@@ -390,10 +390,10 @@ window.KXRN_KO = {
     }
   },
   "fluid-movement-re": {
-    "tagline": "Resident Evil Requiem의 3인칭 이동을 더 부드럽게 — 손전등 문제 수정 포함.",
+    "tagline": "바이오하자드 레퀴엠의 3인칭 이동을 더 부드럽게 — 손전등 문제 수정 포함.",
     "summary": "방향 전환, 멈춤, 달리기 시작 때의 관성을 조절합니다. rthomasv3의 Fluid Movement 기반.",
     "description": [
-      "rthomasv3의 Fluid Movement를 Resident Evil Requiem에 맞게 조금 고친 버전으로, 3인칭 이동을 더 부드럽게 하고 애니메이션 사이의 전환을 자연스럽게 이어 줍니다.",
+      "rthomasv3의 Fluid Movement를 바이오하자드 레퀴엠에 맞게 조금 고친 버전으로, 3인칭 이동을 더 부드럽게 하고 애니메이션 사이의 전환을 자연스럽게 이어 줍니다.",
       "방향을 바꾸거나, 멈추거나, 달리기 시작할 때의 관성을 조절합니다. 설정 몇 가지로 느낌이 정해지며, 작은 변화로도 차이가 큽니다.",
       "이 버전은 손전등을 켜면 모드가 동작하지 않던 문제를 고쳤습니다. 원작의 모든 권리는 rthomasv3에게 있습니다. 직접 설치만 지원합니다."
     ],
@@ -432,10 +432,10 @@ window.KXRN_KO = {
     }
   },
   "veronica_reworked": {
-    "tagline": "고정 카메라 대신, Code: Veronica X에 자유로운 숄더뷰 카메라를.",
-    "summary": "PS2판 Code: Veronica X를 PCSX2에서 숄더뷰 3인칭으로 플레이하는 모드와 전용 런처.",
+    "tagline": "고정 카메라 대신, 바이오하자드 코드: 베로니카에 자유로운 숄더뷰 카메라를.",
+    "summary": "PS2판 바이오하자드 코드: 베로니카를 PCSX2에서 숄더뷰 3인칭으로 플레이하는 모드와 전용 런처.",
     "description": [
-      "Veronica RE:Worked는 PS2판 바이오하자드 코드:베로니카 완전판(Code: Veronica X)을 PCSX2에서 숄더뷰 3인칭으로 플레이하게 해 주는 모드입니다. 고정 카메라 대신 캐릭터 어깨 너머에서 움직이고 조준하며, 원작의 맵 구조, 적 배치, 진행 흐름은 그대로 유지합니다.",
+      "Veronica RE:Worked는 PS2판 바이오하자드 코드: 베로니카 완전판을 PCSX2에서 숄더뷰 3인칭으로 플레이하게 해 주는 모드입니다. 고정 카메라 대신 캐릭터 어깨 너머에서 움직이고 조준하며, 원작의 맵 구조, 적 배치, 진행 흐름은 그대로 유지합니다.",
       "카메라와 조준은 게임 안에서 직접 처리합니다. 총기별 조준선, 잔탄 HUD, 무기 단축키, 누르고 있으면 이어지는 사격, 블룸과 색 보정 같은 화면 효과를 함께 제공하며, 컷신과 연출 장면은 원작 카메라로 진행됩니다.",
       "전용 런처 하나로 시작합니다. EXE 하나를 받아 실행하면 PCSX2와 패드 설정을 안내하고, 한국어 사용자는 일본판 ISO로 한글판을 만들어 바로 플레이할 수 있습니다. 새 버전이 나오면 게임을 시작할 때 자동으로 업데이트합니다. 게임 ISO 파일은 포함하지 않습니다.",
       "최신 버전은 GitHub에서 받을 수 있고, 개발 소식은 Discord에서 공유합니다."
@@ -474,7 +474,7 @@ window.KXRN_KO = {
     },
     "requirements": [
       "Windows 10 이상 (64비트)",
-      "게임 ISO: 바이오하자드 코드:베로니카 완전판 일본판(SLPM-65022) 또는 북미판 Resident Evil Code: Veronica X(SLUS-20184)",
+      "게임 ISO: 바이오하자드 코드: 베로니카 완전판 일본판(SLPM-65022) 또는 북미판(SLUS-20184)",
       "PCSX2: 런처가 새로 설치하거나 이미 설치된 PCSX2를 사용합니다"
     ],
     "install": [
