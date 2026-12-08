@@ -1,0 +1,935 @@
+/* KXRN mods (English text, images, links). Written by admin.html: edit mods there.
+   Korean text: js/mods.ko.js. Featured order: js/featured.js. */
+window.KXRN.mods = [
+  {
+    "slug": "cvx-third-person",
+    "title": "Veronica RE:Worked",
+    "heroTitle": "Veronica RE:Worked",
+    "game": "cvx",
+    "status": "wip",
+    "version": "0.4.0-dev",
+    "updated": "2026-11-28",
+    "tagline": "Fixed angles, replaced. A free over-the-shoulder camera for Code: Veronica X.",
+    "summary": "A full third-person camera conversion with free aim and collision-aware framing.",
+    "description": [
+      "Code: This is a project that turns the fixed camera angle of Veronica into a third-person camera beyond the freely moving shoulder. Maintains the original map structure, enemy placement, and progress tempo.",
+      "The camera rig, collision handling and aiming are built on top of the game’s own systems. Cutscenes and scripted moments hand control back to the original cameras when needed.",
+      "Development builds are shared with testers on Discord. A public release follows once door transitions and cutscene handoff are stable."
+    ],
+    "features": [
+      {
+        "title": "Free camera",
+        "text": "Orbit with the right stick or mouse. Distance, height and shoulder side are adjustable."
+      },
+      {
+        "title": "Collision-aware framing",
+        "text": "The camera pulls in around walls and tight corridors instead of clipping through geometry."
+      },
+      {
+        "title": "Over-the-shoulder aiming",
+        "text": "A dedicated aim offset with an optional laser guide for precise shots."
+      },
+      {
+        "title": "Original camera toggle",
+        "text": "Switch back to the classic fixed angles at any time with a single key."
+      }
+    ],
+    "progress": [
+      {
+        "label": "Camera rig",
+        "state": "done"
+      },
+      {
+        "label": "Collision handling",
+        "state": "done"
+      },
+      {
+        "label": "Aim mode",
+        "state": "active"
+      },
+      {
+        "label": "Cutscene handoff",
+        "state": "todo"
+      },
+      {
+        "label": "Door transitions",
+        "state": "todo"
+      },
+      {
+        "label": "Public release",
+        "state": "todo"
+      }
+    ],
+    "art": {
+      "src": "assets/mods/cvx-third-person/key.jpg"
+    },
+    "video": {
+      "title": "Veronica RE:Worked",
+      "id": "SStExnIb1yg",
+      "url": "https://www.youtube.com/watch?v=SStExnIb1yg"
+    },
+    "screenshots": [
+      {
+        "scene": "corridor",
+        "seed": 21,
+        "overlay": "shoulder",
+        "caption": "Free camera in the prison corridors"
+      },
+      {
+        "scene": "hall",
+        "seed": 4,
+        "overlay": "shoulder",
+        "caption": "Wide framing in large rooms"
+      },
+      {
+        "scene": "field",
+        "seed": 8,
+        "overlay": "shoulder",
+        "caption": "Exterior areas with full camera control"
+      },
+      {
+        "scene": "corridor",
+        "seed": 33,
+        "overlay": "laser",
+        "caption": "Aim mode with laser guide"
+      },
+      {
+        "scene": "corridor",
+        "seed": 47,
+        "overlay": "shoulder",
+        "caption": "Collision pull-in near walls"
+      }
+    ],
+    "download": null,
+    "nexus": null,
+    "requirements": [],
+    "install": [],
+    "changelog": [
+      {
+        "version": "0.4.0-dev",
+        "date": "2026-11-28",
+        "notes": [
+          "Aim mode camera offset reworked",
+          "Fixed camera jitter on stairs",
+          "Shoulder swap bound to a single key"
+        ]
+      },
+      {
+        "version": "0.3.0-dev",
+        "date": "2026-10-17",
+        "notes": [
+          "Collision pull-in rewritten",
+          "Added original camera toggle"
+        ]
+      },
+      {
+        "version": "0.1.0-dev",
+        "date": "2026-08-30",
+        "notes": [
+          "First internal camera rig prototype"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "crosshair-requiem",
+    "title": "Crosshair Requiem",
+    "heroTitle": "Crosshair Requiem",
+    "game": "re9",
+    "status": "released",
+    "version": "1.0",
+    "updated": "2026-11-11",
+    "tagline": "RE2-style crosshairs for Resident Evil Requiem, with optional Instant Focus.",
+    "summary": "RE2-style crosshairs and center dots, chosen per weapon, with optional Instant Focus.",
+    "description": [
+      "Crosshair Requiem replaces the crosshairs in Resident Evil Requiem with RE2-style crosshairs and center dots for different weapons, with optional Instant Focus.",
+      "The Resident Evil games share the same RE Engine, but their crosshair designs and aiming mechanics vary from title to title. Rather than drawing a static dot in the middle of the screen, this mod works with the game’s own aiming system: once aiming focus is fully achieved, the original reticle is replaced with an RE2-style crosshair and center dot.",
+      "Cross, X and T-shaped reticles are applied depending on the weapon, giving a familiar aiming feel while preserving the character of Requiem’s weapons."
+    ],
+    "features": [
+      {
+        "title": "RE2-style crosshairs",
+        "text": "Replaces the original reticles with RE2-style crosshairs and center dots when aiming focus is fully achieved."
+      },
+      {
+        "title": "Weapon-specific reticles",
+        "text": "Cross, X and T-shaped crosshairs are applied depending on the weapon."
+      },
+      {
+        "title": "Works with the aiming system",
+        "text": "Follows the game’s own aim focus instead of showing a static center dot."
+      },
+      {
+        "title": "Optional Instant Focus",
+        "text": "Instant Focus can be turned on for immediate full aim focus."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/crosshair-requiem/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/crosshair-requiem/01.jpg",
+        "caption": "Every weapon class supported"
+      },
+      {
+        "src": "assets/mods/crosshair-requiem/02.jpg",
+        "caption": "Event scenes supported"
+      },
+      {
+        "src": "assets/mods/crosshair-requiem/03.jpg",
+        "caption": "Grace supported"
+      },
+      {
+        "src": "assets/mods/crosshair-requiem/04.jpg",
+        "caption": "Reticle / center dot color sync"
+      },
+      {
+        "src": "assets/mods/crosshair-requiem/05.gif",
+        "caption": "Instant Focus"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevilrequiem/mods/3279",
+    "requirements": [
+      "REFramework Nightly 01417",
+      "REFramework Direct2D (D2D with HDR support)"
+    ],
+    "install": [
+      {
+        "title": "Fluffy Mod Manager",
+        "text": "Install the downloaded archive with Fluffy Mod Manager."
+      },
+      {
+        "title": "Manual installation",
+        "text": "Or extract the reframework folder from the archive into the Resident Evil Requiem game folder.",
+        "code": "reframework/autorun/RE9_Crosshair.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0",
+        "date": "2026-11-11",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rebind-skip-y",
+    "title": "REbind Skip: Y",
+    "heroTitle": "REbind Skip: Y",
+    "game": "re2",
+    "status": "released",
+    "version": "1.0",
+    "updated": "2026-09-08",
+    "tagline": "Rebinds the cutscene skip button from X to Y — and the icon too.",
+    "summary": "Moves cutscene skip from X to Y and swaps the on-screen prompt to match. nonRT and RT supported.",
+    "description": [
+      "REbind Skip: Y changes the cutscene skip button in Resident Evil 2 from X to Y, and changes the on-screen skip prompt icon to match.",
+      "The skip input is changed at the game level, so it works with any button prompt mod: the action moves to the top face button, and compatible prompt mods show the right icon automatically — Triangle instead of Square with PlayStation-style prompts, for example.",
+      "Only the cutscene skip action and its prompt icon change. X and Y are not swapped globally, and no other controls are affected. Works on both the nonRT and RT versions of the game."
+    ],
+    "features": [
+      {
+        "title": "Cutscene skip: X → Y",
+        "text": "Rebinds the cutscene skip action from X to Y."
+      },
+      {
+        "title": "Matching prompt icon",
+        "text": "The on-screen skip prompt changes to match the new button."
+      },
+      {
+        "title": "Works with prompt mods",
+        "text": "Compatible with button prompt mods that replace the game’s standard button icons."
+      },
+      {
+        "title": "Nothing else changes",
+        "text": "No global X/Y swap — every other control stays as it was."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/rebind-skip-y/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/rebind-skip-y/01.jpg",
+        "caption": "Y to skip, with the default prompts"
+      },
+      {
+        "src": "assets/mods/rebind-skip-y/02.jpg",
+        "caption": "With a DUALSHOCK prompt mod"
+      },
+      {
+        "src": "assets/mods/rebind-skip-y/03.jpg",
+        "caption": "With a DUALSENSE prompt mod"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevil22019/mods/2824",
+    "requirements": [
+      "REFramework v1.5.9.1",
+      "Fluffy Mod Manager 5000"
+    ],
+    "install": [
+      {
+        "title": "Fluffy Mod Manager",
+        "text": "Install the downloaded archive with Fluffy Mod Manager."
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0",
+        "date": "2026-09-08",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ashley-armor-everywear",
+    "title": "Ashley Armor EveryWEAR",
+    "heroTitle": "Ashley Armor EveryWEAR",
+    "game": "re4",
+    "status": "released",
+    "version": "1.1.1",
+    "updated": "2026-11-09",
+    "tagline": "Armor protection for every Ashley outfit.",
+    "summary": "Ashley keeps the armor’s protection in any costume — no more swapping armor-replacement outfit mods.",
+    "description": [
+      "Ashley Armor EveryWEAR grants the protective properties of Ashley’s armor to every costume in Resident Evil 4.",
+      "With the armor’s protection applied whatever she is wearing, install any costume mod you like and switch outfits whenever you want — no more exiting the game to swap armor-replacement outfit mods.",
+      "Tested on REFramework v1.5.9.1 with RE4 game version 1.5.9.0 (Steam build 22377325)."
+    ],
+    "features": [
+      {
+        "title": "Armor in any outfit",
+        "text": "Ashley is immune to all attacks in every costume — Leon’s included."
+      },
+      {
+        "title": "Faithful behavior",
+        "text": "Recreates how the real armor behaves instead of applying a basic invincibility effect."
+      },
+      {
+        "title": "Breaks free from grabs",
+        "text": "Ashley can still be grabbed, but breaks free immediately, just as she does in the armor."
+      },
+      {
+        "title": "Turns itself off",
+        "text": "When Ashley wears the original armor costume, the mod disables itself automatically."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/ashley-armor-everywear/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/ashley-armor-everywear/01.jpg",
+        "caption": "Gunfire blocked"
+      },
+      {
+        "src": "assets/mods/ashley-armor-everywear/02.jpg",
+        "caption": "Breaks free instantly"
+      },
+      {
+        "src": "assets/mods/ashley-armor-everywear/03.jpg",
+        "caption": "Damage blocked"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevil42023/mods/6835",
+    "requirements": [
+      "REFramework v1.5.9.1"
+    ],
+    "install": [
+      {
+        "title": "Extract the mod",
+        "text": "Extract the archive into the Resident Evil 4 game folder.",
+        "code": "reframework/autorun/Ashley_Armor_EveryWEAR.lua"
+      },
+      {
+        "title": "Or use Fluffy Mod Manager",
+        "text": "The archive can also be installed with Fluffy Mod Manager."
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.1.1",
+        "date": "2026-11-09",
+        "notes": [
+          "Bug fix"
+        ]
+      },
+      {
+        "version": "1.1",
+        "date": null,
+        "notes": [
+          "Bug fixes",
+          "Added support for Fluffy Mod Manager"
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-08-05",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "re2-crosshair-re4",
+    "title": "RE2 Crosshair",
+    "heroTitle": "RE2 Crosshair",
+    "game": "re4",
+    "status": "released",
+    "version": "1.7",
+    "updated": "2026-11-08",
+    "tagline": "RE2-style crosshairs and center dots for most weapons in Resident Evil 4, laser sights included.",
+    "summary": "RE2-style crosshairs and center dots for most weapons, including laser-sight weapons.",
+    "description": [
+      "The Resident Evil series handles aiming and reticle UI a little differently from game to game, and the difference is most noticeable when you play Resident Evil 4 alongside the other RE Engine titles.",
+      "RE2 Crosshair reworks RE4’s reticle to match the RE2 style. Depending on the weapon and aiming state, it shows an RE2-style reticle and center dot in a way that feels natural — and some handgun reticles that were especially hard to handle are now fully replaced.",
+      "Switch between RE Engine Resident Evil games and keep the same familiar aiming feel."
+    ],
+    "features": [
+      {
+        "title": "Most weapons supported",
+        "text": "Every weapon except shotguns, with rifles supported under certain conditions. Separate Ways and The Mercenaries weapons included."
+      },
+      {
+        "title": "Laser-sight weapons",
+        "text": "The RE2-style reticle and center dot appear together with the laser as soon as you aim."
+      },
+      {
+        "title": "Instant Focus",
+        "text": "Optional Instant Focus, added in version 1.7."
+      },
+      {
+        "title": "Legacy and rifle add-ons",
+        "text": "A Legacy version and an optional third-person rifle support file are included."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/re2-crosshair-re4/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/re2-crosshair-re4/01.jpg",
+        "caption": "All handguns and laser sights supported"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/02.jpg",
+        "caption": "All magnums and SMGs supported"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/03.jpg",
+        "caption": "Sancho supported"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/04.jpg",
+        "caption": "Separate Ways supported"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/05.jpg",
+        "caption": "The Mercenaries supported"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/06.jpg",
+        "caption": "In-game aim color sync"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/07.jpg",
+        "caption": "Legacy version"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/08.jpg",
+        "caption": "Third-person rifle mod supported (optional file)"
+      },
+      {
+        "src": "assets/mods/re2-crosshair-re4/09.jpg",
+        "caption": "Instant Focus"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevil42023/mods/6532",
+    "requirements": [
+      "REFramework Nightly 01395",
+      "REFramework Direct2D"
+    ],
+    "install": [
+      {
+        "title": "Extract the main mod",
+        "text": "Extract the archive into the Resident Evil 4 game folder. Fluffy Mod Manager is also supported.",
+        "code": "reframework/autorun/RE2_Crosshair.lua"
+      },
+      {
+        "title": "Rifle support (optional)",
+        "text": "Use together with the main mod and a third-person rifle mod.",
+        "code": "reframework/autorun/RE2C_Rifle_Support.lua"
+      },
+      {
+        "title": "Legacy version (alternative)",
+        "text": "Run on its own — do not combine it with the main file or the optional file.",
+        "code": "reframework/autorun/RE2_Dot_Crosshair.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.7",
+        "date": "2026-11-08",
+        "notes": [
+          "Added Instant Focus",
+          "Improved performance",
+          "Added support for Fluffy Mod Manager"
+        ]
+      },
+      {
+        "version": "1.6.1",
+        "date": null,
+        "notes": [
+          "Full support for Ultimate Trainer’s “No Iron Sights” option"
+        ]
+      },
+      {
+        "version": "1.6",
+        "date": null,
+        "notes": [
+          "Bug fixes",
+          "In-game aim color sync (not supported in the Legacy version)"
+        ]
+      },
+      {
+        "version": "1.5",
+        "date": null,
+        "notes": [
+          "Major rework of the reticle system",
+          "Full RE2-style reticle replacement for more weapons",
+          "Fixed several weapon-specific reticle and laser-sight issues",
+          "Optional third-person rifle support",
+          "Added a Legacy version"
+        ]
+      },
+      {
+        "version": "1.4",
+        "date": null,
+        "notes": [
+          "Center reticle hidden while paused and during cutscenes",
+          "Fixed delayed reticle after reloading the Blast Crossbow while aiming",
+          "Performance optimization"
+        ]
+      },
+      {
+        "version": "1.3",
+        "date": null,
+        "notes": [
+          "Minecart Red9 supported"
+        ]
+      },
+      {
+        "version": "1.2",
+        "date": null,
+        "notes": [
+          "Added Sentinel Nine and Matilda",
+          "Added resolution scaling"
+        ]
+      },
+      {
+        "version": "1.1",
+        "date": null,
+        "notes": [
+          "Error fixed"
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-06-12",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "real-infinite-ammo",
+    "title": "REal Infinite Ammo",
+    "heroTitle": "REal Infinite Ammo",
+    "game": "re2",
+    "status": "released",
+    "version": "1.2",
+    "updated": "2026-08-01",
+    "tagline": "Infinite ammo that displays correctly on every gun — plus optional Instant Focus.",
+    "summary": "The infinite-ammo indicator finally works on weapons that switch ammo types. nonRT and RT supported.",
+    "description": [
+      "Despite the many infinite-ammo mods released over the years, weapons such as the GM 79 and the SLS 60 with the Reinforced Frame have never shown the indicator correctly with alternate ammunition. REal Infinite Ammo fixes that long-standing omission.",
+      "Supports every gun in Resident Evil 2, DLC guns included, with an optional Instant Focus setting.",
+      "Manual installation only — this mod cannot be installed with Fluffy Mod Manager. Do not use it together with other infinite-ammo or crosshair mods."
+    ],
+    "features": [
+      {
+        "title": "Perfect infinite ammo",
+        "text": "Works on every gun, including DLC guns."
+      },
+      {
+        "title": "Correct indicator",
+        "text": "The infinite-ammo indicator shows properly on weapons that switch ammunition types."
+      },
+      {
+        "title": "Instant Focus",
+        "text": "Off by default. Enable the checkbox to turn it on; to turn it off again, uncheck it and restart the game."
+      },
+      {
+        "title": "DWP compatibility patch",
+        "text": "An optional 1.2.1 file for Dynamic Weapon Profiles users. Not needed if you do not use DWP."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/real-infinite-ammo/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/real-infinite-ammo/01.jpg",
+        "caption": "Infinite-ammo indicator in the HUD"
+      },
+      {
+        "src": "assets/mods/real-infinite-ammo/02.jpg",
+        "caption": "Indicator stays correct across ammo counts"
+      },
+      {
+        "src": "assets/mods/real-infinite-ammo/03.jpg",
+        "caption": "Firing with infinite ammo"
+      },
+      {
+        "src": "assets/mods/real-infinite-ammo/04.jpg",
+        "caption": "Aiming with infinite ammo"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevil22019/mods/2586",
+    "requirements": [
+      "REFramework v1.5.9.1"
+    ],
+    "install": [
+      {
+        "title": "Extract the mod",
+        "text": "Extract the archive into the game’s reframework folder. Fluffy Mod Manager is not supported.",
+        "code": "reframework/autorun/REal_Infinite_Ammo.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.2.1",
+        "date": null,
+        "notes": [
+          "Optional compatibility patch for Dynamic Weapon Profiles (DWP)",
+          "While active, DWP’s Infinite Ammo and Perfect Focus settings are ignored; other DWP weapon settings keep working",
+          "Not needed if you do not use DWP"
+        ]
+      },
+      {
+        "version": "1.2",
+        "date": "2026-08-01",
+        "notes": [
+          "Fixed the Instant Focus setting resetting after restarting the game"
+        ]
+      },
+      {
+        "version": "1.1",
+        "date": null,
+        "notes": [
+          "Added an Instant Focus option (off by default)"
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-07-26",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "simplehp-overlay-re2",
+    "title": "SimpleHP Overlay RE2",
+    "heroTitle": "SimpleHP Overlay RE2",
+    "game": "re2",
+    "status": "released",
+    "version": "1.4.1.1",
+    "updated": "2026-07-26",
+    "tagline": "Numbers alone are enough. Enemy HP as simple text.",
+    "summary": "Shows each enemy’s HP as plain text above its head. nonRT and RT supported.",
+    "description": [
+      "SimpleHP Overlay displays each enemy’s current and max HP as simple text above its head, or at a fallback anchor position, so you can check enemy health at a glance during combat.",
+      "HP is shown as Current HP / Max HP by default, or as current HP only. The overlay hides itself while the game is paused, the inventory is open, or a cutscene is playing.",
+      "REFramework Direct2D is supported but not required: without it, the mod switches to an ImGui renderer automatically. This is a numeric text overlay, not an HP bar."
+    ],
+    "features": [
+      {
+        "title": "HP as text",
+        "text": "Current HP / Max HP above each enemy, or current HP only."
+      },
+      {
+        "title": "Filters",
+        "text": "Visible enemies only, hide full-health enemies, hide Mr. X or Chief Irons, and a Max HP threshold."
+      },
+      {
+        "title": "Auto-hide",
+        "text": "Hidden while paused, in the inventory, and during cutscenes and events."
+      },
+      {
+        "title": "Direct2D or ImGui",
+        "text": "Uses Direct2D when available and falls back to ImGui otherwise."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/simplehp-overlay-re2/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/simplehp-overlay-re2/01.jpg",
+        "caption": "Enemy HP shown as text"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re2/02.jpg",
+        "caption": "Hide Mr. X option"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re2/03.jpg",
+        "caption": "Chief Irons HP shown"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re2/04.jpg",
+        "caption": "Hide Chief Irons option"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevil22019/mods/2585",
+    "requirements": [
+      "REFramework v1.5.9.1",
+      "REFramework Direct2D (optional)"
+    ],
+    "install": [
+      {
+        "title": "Extract the whole archive",
+        "text": "Extract the archive into the game’s reframework folder, keeping the whole folder structure (the fonts folder too), not just the Lua file. Fluffy Mod Manager is not supported.",
+        "code": "reframework/autorun/SimpleHP_Overlay_RE2.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.4.1.1",
+        "date": "2026-07-26",
+        "notes": [
+          "Fixed overlay stuttering with a custom build of reframework-d2d.dll"
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-07-25",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "simplehp-overlay-re4",
+    "title": "SimpleHP Overlay",
+    "heroTitle": "SimpleHP Overlay",
+    "game": "re4",
+    "status": "released",
+    "version": "1.0",
+    "updated": "2026-07-08",
+    "tagline": "Numbers alone are enough. Scope zoom supported.",
+    "summary": "Enemy HP as plain text in Resident Evil 4, aligned correctly even through a scope.",
+    "description": [
+      "SimpleHP Overlay displays the enemy’s current and max HP as simple text above its head, or at a set anchor position, so you can check enemy health at a glance during combat.",
+      "It includes scope detection: while aiming through a magnified scope, positions are corrected separately so the HP text stays aligned — or you can hide the overlay while scoped.",
+      "The overlay hides itself while the game is paused and during events. This is a numeric text overlay, not an HP bar."
+    ],
+    "features": [
+      {
+        "title": "HP as text",
+        "text": "Current HP / Max HP above each enemy, or current HP only."
+      },
+      {
+        "title": "Scope support",
+        "text": "Separate position correction while zoomed, or hide the overlay while using a scope."
+      },
+      {
+        "title": "Filters",
+        "text": "Visible enemies only, hide full-health enemies, a Max HP threshold and detection distance."
+      },
+      {
+        "title": "Offset settings",
+        "text": "Defaults tuned for visibility, with sliders to adjust to your preference."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/simplehp-overlay-re4/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/simplehp-overlay-re4/01.jpg",
+        "caption": "HP text above every enemy"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/02.jpg",
+        "caption": "Scope zoom supported — 1x"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/03.jpg",
+        "caption": "Scope zoom supported — 2x"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/04.jpg",
+        "caption": "Thermal scope supported — 1x"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/05.jpg",
+        "caption": "Thermal scope supported — 2x"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/06.jpg",
+        "caption": "Hidden Novistadors stay hidden"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/07.jpg",
+        "caption": "Hidden Novistadors stay hidden"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/08.jpg",
+        "caption": "Hide At or Below Max HP Limit — off"
+      },
+      {
+        "src": "assets/mods/simplehp-overlay-re4/09.jpg",
+        "caption": "Hide At or Below Max HP Limit — on"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevil42023/mods/6715",
+    "requirements": [
+      "REFramework v1.5.9.1",
+      "REFramework Direct2D"
+    ],
+    "install": [
+      {
+        "title": "Extract the mod",
+        "text": "Extract the archive into the game’s reframework folder. Fluffy Mod Manager is not supported.",
+        "code": "reframework/autorun/SimpleHP_Overlay.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0",
+        "date": "2026-07-08",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "fluid-movement-re",
+    "title": "Fluid Movement RE",
+    "heroTitle": "Fluid Movement RE",
+    "game": "re9",
+    "status": "released",
+    "version": "1.0.2",
+    "updated": "2026-05-15",
+    "tagline": "Smoother third-person movement for Resident Evil Requiem — with a flashlight fix.",
+    "summary": "Controls inertia when changing direction, stopping and starting to run. Based on rthomasv3’s Fluid Movement.",
+    "description": [
+      "A slightly modified version of rthomasv3’s Fluid Movement for Resident Evil Requiem, which makes third-person movement smoother and blends the transitions between animations.",
+      "It controls inertia when you change direction, stop and start running. A few settings shape the feel, and even small changes make a big difference.",
+      "This version fixes the mod not working with the flashlight on. All rights to the original work belong to rthomasv3. Manual installation only."
+    ],
+    "features": [
+      {
+        "title": "Smoother movement",
+        "text": "Seamless transitions between turning, starting, stopping and walking animations."
+      },
+      {
+        "title": "Adjustable feel",
+        "text": "Animation speed and frame-gate sliders in the REFramework menu."
+      },
+      {
+        "title": "Flashlight fix",
+        "text": "Works with the flashlight turned on."
+      },
+      {
+        "title": "Pickup fix",
+        "text": "Picking up items no longer affects the frame rate."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/fluid-movement-re/key.jpg",
+      "titled": true,
+      "fit": "contain"
+    },
+    "video": null,
+    "screenshots": [],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevilrequiem/mods/2114",
+    "requirements": [
+      "REFramework (REF Nightly 01313)"
+    ],
+    "install": [
+      {
+        "title": "Extract the mod",
+        "text": "Extract the archive into the game’s reframework folder. Fluffy Mod Manager is not supported.",
+        "code": "reframework/autorun/FluidMovement.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0.2",
+        "date": "2026-05-15",
+        "notes": [
+          "Fixed picking up items affecting the frame rate",
+          "Optimized default slider values"
+        ]
+      },
+      {
+        "version": "1.0.1",
+        "date": null,
+        "notes": [
+          "Fixed the mod not working with the flashlight on"
+        ]
+      }
+    ]
+  }
+];

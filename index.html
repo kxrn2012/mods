@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KXRN — Mod Releases</title>
+  <meta name="description" content="Mods and projects by KXRN. Releases, downloads, install guides and changelogs.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header__inner">
+      <a class="brand" href="#home" aria-label="KXRN home" data-i18n-aria="brand.aria">
+        <span class="brand__mark">KXRN</span>
+        <span class="brand__sub">Mod Releases</span>
+      </a>
+      <nav class="nav" aria-label="Primary" data-i18n-aria="nav.primary">
+        <a href="#mods" data-nav="mods" data-i18n="nav.mods">Mods</a>
+        <a href="#releases" data-nav="releases" data-i18n="nav.releases">Releases</a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <a href="#" data-ext="discord">Discord <span class="ext">↗</span></a>
+        <a href="#" data-ext="youtube">YouTube <span class="ext">↗</span></a>
+        <a href="#" data-ext="github">GitHub <span class="ext">↗</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false">KO</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu>
+        <span>Menu</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav" hidden data-mnav>
+    <nav aria-label="Mobile" data-i18n-aria="nav.mobile">
+      <a href="#home" data-i18n="nav.home">Home</a>
+      <a href="#mods" data-i18n="nav.mods">Mods</a>
+      <a href="#releases" data-i18n="nav.releases">Releases</a>
+    </nav>
+    <div class="mnav__ext">
+      <a href="#" data-ext="discord">Discord ↗</a>
+      <a href="#" data-ext="youtube">YouTube ↗</a>
+      <a href="#" data-ext="github">GitHub ↗</a>
+      <a href="#" data-ext="nexus">Nexus Mods ↗</a>
+    </div>
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <p data-i18n="footer.about">Mods and projects for the Resident Evil series and beyond. Downloads are hosted on GitHub Releases; support lives on Discord.</p>
+        </div>
+        <div>
+          <p class="footer__label" data-i18n="footer.site">Site</p>
+          <a href="#home" data-i18n="nav.home">Home</a>
+          <a href="#mods" data-i18n="nav.mods">Mods</a>
+          <a href="#releases" data-i18n="nav.releases">Releases</a>
+        </div>
+        <div>
+          <p class="footer__label" data-i18n="footer.elsewhere">Elsewhere</p>
+          <a href="#" data-ext="discord">Discord ↗</a>
+          <a href="#" data-ext="youtube">YouTube ↗</a>
+          <a href="#" data-ext="github">GitHub ↗</a>
+          <a href="#" data-ext="nexus">Nexus Mods ↗</a>
+        </div>
+      </div>
+      <p class="footer__mark" aria-hidden="true">KXRN</p>
+      <div class="footer__legal">
+        <span data-i18n="footer.copy">© 2026 KXRN. Fan-made modifications.</span>
+        <span data-i18n="footer.legal">Resident Evil is a trademark of CAPCOM. This site is not affiliated with or endorsed by CAPCOM.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" hidden data-lightbox role="dialog" aria-modal="true" aria-label="Screenshot viewer" data-i18n-aria="lb.aria">
+    <div class="lb__top">
+      <span class="lb__count mono" data-lb-count></span>
+      <button class="lb__close" type="button" data-lb-close aria-label="Close" data-i18n-aria="lb.closeAria" data-i18n="lb.close">Close ✕</button>
+    </div>
+    <div class="lb__stage">
+      <button class="lb__nav" type="button" data-lb-prev aria-label="Previous screenshot" data-i18n-aria="lb.prev">←</button>
+      <div class="lb__frame" data-lb-frame></div>
+      <button class="lb__nav" type="button" data-lb-next aria-label="Next screenshot" data-i18n-aria="lb.next">→</button>
+    </div>
+    <p class="lb__cap" data-lb-cap></p>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/mods.js"></script>
+  <script src="js/mods.ko.js"></script>
+  <script src="js/featured.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

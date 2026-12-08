@@ -1,0 +1,29 @@
+/*
+ * KXRN — site settings and the game list.
+ * Mods: js/mods.js + js/mods.ko.js (edited with admin.html). Nexus mod texts were checked 2026-12-03.
+ */
+window.KXRN = {
+  site: {
+    name: 'KXRN',
+    links: {
+      // `real: true` links open in a new tab (links checked against the CV-X launcher, 2026-12-08); the others only show a notice.
+      discord:  { label: 'Discord',    url: 'https://discord.gg/C95UwpKAPz', real: true },
+      youtube:  { label: 'YouTube',    url: 'https://www.youtube.com/@kxrn2012', real: true },
+      github:   { label: 'GitHub',     url: 'https://github.com/kxrn2012', real: true },
+      nexus:    { label: 'Nexus Mods', url: 'https://www.nexusmods.com/profile/kxrn/mods', real: true }
+    }
+  },
+
+  // Every game here gets a filter button on the Mods page, even before it has mods.
+  games: [
+    { id: 'cvx',  name: 'Resident Evil Code: Veronica X', abbr: 'CV-X' },
+    { id: 're2',  name: 'Resident Evil 2',                abbr: 'RE2' },
+    { id: 're3',  name: 'Resident Evil 3',                abbr: 'RE3' },
+    { id: 're4',  name: 'Resident Evil 4',                abbr: 'RE4' },
+    { id: 'rev2', name: 'Resident Evil Revelations 2',    abbr: 'REV2' },
+    { id: 're9',  name: 'Resident Evil Requiem',          abbr: 'Requiem' }
+  ],
+
+  // Mods are in js/mods.js (English) and js/mods.ko.js (Korean), written by admin.html.
+  mods: []
+};

@@ -1,0 +1,9 @@
+# Only the public site goes to GitHub (https://kxrn2012.github.io/mods/).
+# The admin page, notes, design references and local tools stay on this PC.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/
+!/assets/
