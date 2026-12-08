@@ -6,6 +6,7 @@
   const app = document.getElementById('app');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const ver = s => (/^\d/.test(s) ? 'v' : '') + esc(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const gameOf = id => D.games.find(g => g.id === id);
   const modOf = slug => D.mods.find(m => m.slug === slug);
@@ -42,7 +43,7 @@
         <span class="card__game">${esc(g.name)}</span>
         <h3 class="card__title">${esc(m.title)}</h3>
         <p class="card__sum">${esc(m.summary)}</p>
-        <div class="card__meta"><span>v${esc(m.version)}</span><span>${T('updated', dot(m.updated))}</span></div>
+        <div class="card__meta"><span>${ver(m.version)}</span><span>${T('updated', dot(m.updated))}</span></div>
       </div>
     </a>`;
   };
@@ -54,7 +55,7 @@
       <div class="mrow__thumb grain">${Art.render(m.art, m.title)}</div>
       <div class="mrow__title"><strong>${esc(m.title)}</strong><span>${esc(m.summary)}</span></div>
       <span class="mrow__game">${esc(g.name)}</span>
-      <span class="mrow__ver mono">v${esc(m.version)}</span>
+      <span class="mrow__ver mono">${ver(m.version)}</span>
       <span class="mrow__date mono">${dot(m.updated)}</span>
       <span class="mrow__status">${status(m)}</span>
     </a>`;
@@ -73,7 +74,7 @@
         <span class="rel__date mono">${dot(r.date)}</span>
         <span class="rel__thumb grain" aria-hidden="true">${Art.render(r.mod.art, '')}</span>
         <span class="rel__mod"><strong>${esc(r.mod.title)}</strong><em>${esc(gameOf(r.mod.game).name)}</em></span>
-        <span class="rel__ver mono">v${esc(r.version)}${r.dev ? `<i class="tag">${T('devBuild')}</i>` : ''}</span>
+        <span class="rel__ver mono">${ver(r.version)}${r.dev ? `<i class="tag">${T('devBuild')}</i>` : ''}</span>
         <span class="rel__note">${esc(r.notes.join(' · '))}</span>
         <span class="rel__arrow" aria-hidden="true">→</span>
       </a>
@@ -98,7 +99,7 @@
             <p class="eyebrow"><span class="mono">${pad(i + 1)} / ${pad(featured.length)}</span> <span class="eyebrow__sep">/</span> ${T('home.featured')} <span class="eyebrow__sep">/</span> ${esc(gameOf(m.game).name)}</p>
             <h2 class="display feat__title${m.art.titled ? ' sr' : ''}">${esc(m.heroTitle)}</h2>
             <p class="hero__lede">${esc(m.tagline)}</p>
-            <div class="hero__meta">${status(m)}<span class="mono">v${esc(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
+            <div class="hero__meta">${status(m)}<span class="mono">${ver(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
             <div class="btn-row">
               <a class="btn btn--primary" href="#mod-${m.slug}">${T('home.view')} <span class="arr">→</span></a>
               ${m.video ? `<a class="btn btn--ghost" href="#mod-${m.slug}--video">${T('home.video')}${m.video.duration ? ` <span class="mono">${esc(m.video.duration)}</span>` : ''}</a>` : ''}
@@ -286,7 +287,7 @@
           ${m.download.size ? `<dt>${T('panel.size')}</dt><dd>${esc(m.download.size)}</dd>` : ''}
           <dt>${T('panel.requires')}</dt><dd>${m.requirements.map(esc).join('<br>') || '—'}</dd>
         </dl>
-        ${dlButton(m, 'btn btn--primary btn--block btn--dl', `<span class="btn__l">${T('panel.download', esc(m.version))}</span><span class="btn__s mono">${esc(m.download.source)}</span>`)}
+        ${dlButton(m, 'btn btn--primary btn--block btn--dl', `<span class="btn__l">${T('panel.download', `<span class="vname">${ver(m.version)}</span>`)}</span><span class="btn__s mono">${esc(m.download.source)}</span>`)}
         ${m.nexus && m.download.file ? `<a href="${esc(m.nexus)}" target="_blank" rel="noopener" class="btn btn--ghost btn--block">${T('panel.nexus')} <span class="arr">↗</span></a>` : ''}
         <a href="#" class="panel__help" data-ext="discord">${T('panel.help')} <span>↗</span></a>
       </div>`;
@@ -301,7 +302,7 @@
             <nav class="crumbs mono" aria-label="${T('crumbs')}"><a href="#mods">${T('nav.mods')}</a><span>/</span><a href="#mods-${g.id}">${esc(g.name)}</a></nav>
             <h1 class="sr">${esc(m.title)}</h1>
             <p class="dhero__lede">${esc(m.tagline)}</p>
-            <div class="hero__meta">${status(m)}<span class="mono">v${esc(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
+            <div class="hero__meta">${status(m)}<span class="mono">${ver(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
           </div>
         </div>
       </section>` : `
@@ -312,7 +313,7 @@
           <nav class="crumbs mono" aria-label="${T('crumbs')}"><a href="#mods">${T('nav.mods')}</a><span>/</span><a href="#mods-${g.id}">${esc(g.name)}</a></nav>
           <h1 class="display dhero__title">${esc(m.title)}</h1>
           <p class="dhero__lede">${esc(m.tagline)}</p>
-          <div class="hero__meta">${status(m)}<span class="mono">v${esc(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
+          <div class="hero__meta">${status(m)}<span class="mono">${ver(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
         </div>
       </section>`}
 
@@ -321,7 +322,7 @@
           <div class="subnav__links">${sections.map(([id, label]) => `<button type="button" data-jump="${id}">${label}</button>`).join('')}</div>
           ${wip
             ? `<a href="#" class="btn btn--sm btn--ghost subnav__cta" data-ext="discord">${T('mods.follow')}</a>`
-            : dlButton(m, 'btn btn--sm btn--primary subnav__cta', T('panel.download', esc(m.version)))}
+            : dlButton(m, 'btn btn--sm btn--primary subnav__cta', T('panel.download', `<span class="vname">${ver(m.version)}</span>`))}
         </div>
       </nav>
 

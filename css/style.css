@@ -44,6 +44,8 @@ ul, ol { list-style: none; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
 .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .02em; font-weight: 400; }
 .display { font-family: var(--f-display); font-stretch: 72%; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: -.005em; }
+/* version names keep their own case (b1.2 must not read B1.2) */
+.log__v, .panel__ver, .vname { text-transform: none; }
 .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .eyebrow__sep { color: var(--dim); margin: 0 6px; }
 .muted { color: var(--dim); }

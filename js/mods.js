@@ -6,58 +6,37 @@ window.KXRN.mods = [
     "title": "Veronica RE:Worked",
     "heroTitle": "Veronica RE:Worked",
     "game": "cvx",
-    "status": "wip",
-    "version": "0.4.0-dev",
-    "updated": "2026-11-28",
+    "status": "released",
+    "version": "b1.2",
+    "updated": "2026-12-08",
     "tagline": "Fixed angles, replaced. A free over-the-shoulder camera for Code: Veronica X.",
-    "summary": "A full third-person camera conversion with free aim and collision-aware framing.",
+    "summary": "Play the PS2 Code: Veronica X over the shoulder in PCSX2, with its own launcher.",
     "description": [
-      "Code: This is a project that turns the fixed camera angle of Veronica into a third-person camera beyond the freely moving shoulder. Maintains the original map structure, enemy placement, and progress tempo.",
-      "The camera rig, collision handling and aiming are built on top of the game’s own systems. Cutscenes and scripted moments hand control back to the original cameras when needed.",
-      "Development builds are shared with testers on Discord. A public release follows once door transitions and cutscene handoff are stable."
+      "Veronica RE:Worked lets you play the PS2 version of Resident Evil Code: Veronica X in PCSX2 with an over-the-shoulder third-person camera. You move and aim from behind the character instead of through fixed camera angles, while the original map layout, enemy placement and story flow stay as they were.",
+      "The camera and aiming run inside the game itself. Weapon-specific reticles, an ammo HUD, weapon shortcuts, hold-to-fire and screen effects such as bloom and color grading come with it, while cutscenes and scripted scenes keep the original cameras.",
+      "Everything starts from a single launcher. Download one EXE and run it: it walks you through setting up PCSX2 and your controller, and Korean players can build a Korean version from a Japanese ISO. New versions are installed automatically when you start the game. Game ISO files are not included.",
+      "The latest version is available on GitHub, and development news is shared on Discord."
     ],
     "features": [
       {
-        "title": "Free camera",
-        "text": "Orbit with the right stick or mouse. Distance, height and shoulder side are adjustable."
-      },
-      {
-        "title": "Collision-aware framing",
-        "text": "The camera pulls in around walls and tight corridors instead of clipping through geometry."
+        "title": "Over-the-shoulder camera",
+        "text": "Turn the camera with the right stick or the mouse. Field of view (40–90°), camera speed and acceleration are adjustable."
       },
       {
         "title": "Over-the-shoulder aiming",
-        "text": "A dedicated aim offset with an optional laser guide for precise shots."
+        "text": "Aiming switches to a dedicated shoulder camera with reticles made for each weapon, such as the bowgun and shotgun. Hold the fire button to keep shooting."
       },
       {
-        "title": "Original camera toggle",
-        "text": "Switch back to the classic fixed angles at any time with a single key."
-      }
-    ],
-    "progress": [
-      {
-        "label": "Camera rig",
-        "state": "done"
+        "title": "Ammo HUD and weapon shortcuts",
+        "text": "Shows the ammo left in your current weapon and lets you switch weapons with shortcut keys."
       },
       {
-        "label": "Collision handling",
-        "state": "done"
+        "title": "Screen effects",
+        "text": "Color grading, film grain and light bloom refine the original image. Film grain can be adjusted in the options."
       },
       {
-        "label": "Aim mode",
-        "state": "active"
-      },
-      {
-        "label": "Cutscene handoff",
-        "state": "todo"
-      },
-      {
-        "label": "Door transitions",
-        "state": "todo"
-      },
-      {
-        "label": "Public release",
-        "state": "todo"
+        "title": "All-in-one launcher",
+        "text": "The launcher handles PCSX2 setup, controller mapping, the Korean version and updates. Available in Korean, Japanese and English."
       }
     ],
     "art": {
@@ -101,33 +80,89 @@ window.KXRN.mods = [
         "caption": "Collision pull-in near walls"
       }
     ],
-    "download": null,
+    "download": {
+      "source": "GitHub",
+      "url": "https://github.com/kxrn2012/veronica_reworked/releases/latest"
+    },
     "nexus": null,
-    "requirements": [],
-    "install": [],
+    "requirements": [
+      "Windows 10 or later (64-bit)",
+      "Game ISO: Japanese Biohazard Code: Veronica Kanzenban (SLPM-65022) or North American Resident Evil Code: Veronica X (SLUS-20184)",
+      "PCSX2: the launcher installs it, or uses the one you already have"
+    ],
+    "install": [
+      {
+        "title": "Download",
+        "text": "Use the download button to get Veronica REWorked.exe from GitHub and put it in any folder. There is nothing else to install."
+      },
+      {
+        "title": "Set up PCSX2",
+        "text": "Run the EXE, then pick your PCSX2 folder with 'Use existing PCSX2', or choose 'Install new' to put a portable PCSX2 next to the launcher."
+      },
+      {
+        "title": "Korean version (optional)",
+        "text": "On the Korean screen, 'Install Korean patch' finds your Japanese ISO and builds a separate Korean ISO, leaving the original untouched."
+      },
+      {
+        "title": "Play",
+        "text": "Press 'Start game' to open the game in PCSX2. If a new version is out, the launcher updates itself first."
+      }
+    ],
     "changelog": [
       {
-        "version": "0.4.0-dev",
-        "date": "2026-11-28",
+        "version": "b1.2",
+        "date": "2026-12-08",
         "notes": [
-          "Aim mode camera offset reworked",
-          "Fixed camera jitter on stairs",
-          "Shoulder swap bound to a single key"
+          "The launcher no longer unpacks its program files into a new temporary folder on every start: each version is unpacked once and reused.",
+          "Auto-update now replaces the downloaded EXE itself and keeps the previous version if the new one fails to start."
         ]
       },
       {
-        "version": "0.3.0-dev",
-        "date": "2026-10-17",
+        "version": "b1.1",
+        "date": "2026-12-08",
         "notes": [
-          "Collision pull-in rewritten",
-          "Added original camera toggle"
+          "Holding the fire button keeps shooting, and the firing motion of supported weapons is 1.3x faster. Claire's custom handgun repeats in three-round bursts.",
+          "The ammo HUD appears as soon as you switch weapons, and Steve's and Wesker's weapon icons are fixed.",
+          "Slot machines in the Battle Game casino are excluded from bloom, and the left stick dead zone now defaults to 10.",
+          "A hat now flies off only once when you destroy a hatted zombie's head."
         ]
       },
       {
-        "version": "0.1.0-dev",
-        "date": "2026-08-30",
+        "version": "b1.0",
+        "date": "2026-12-08",
         "notes": [
-          "First internal camera rig prototype"
+          "First public release on GitHub.",
+          "The launcher checks for a new version when you start the game, verifies its size and hash, then updates itself.",
+          "Added YouTube, Discord and GitHub links to the credits."
+        ]
+      },
+      {
+        "version": "0.27.147",
+        "date": "2026-12-08",
+        "notes": [
+          "Removed the automatic head turn toward enemies, keeping cutscene gaze and vertical aiming.",
+          "Camera, aiming, controller input and lighting now run inside the game, so the launcher no longer polls it constantly.",
+          "Field of view is adjustable from 40 to 90 degrees in 1-degree steps, and the camera speed settings share one tab.",
+          "Korean patch downloads resume after an interruption."
+        ]
+      },
+      {
+        "version": "0.27.142",
+        "date": "2026-12-07",
+        "notes": [
+          "New launcher design in Korean, Japanese and English, picked from the Windows language on first start.",
+          "Builds a Korean ISO from the Japanese one without touching the original, and lists it in PCSX2 with its Korean title and flag.",
+          "Use an existing PCSX2 or install a new portable one; a single controller is mapped automatically."
+        ]
+      },
+      {
+        "version": "0.27.126",
+        "date": "2026-12-06",
+        "notes": [
+          "Added color grading, film grain and light bloom, including distant lights such as street lamps, torches and candles.",
+          "Redrew the bowgun and shotgun reticles.",
+          "New options screen background and a Return to Title entry.",
+          "The first camera angle after loading a game or starting a battle is now consistent."
         ]
       }
     ],
