@@ -25,8 +25,8 @@
       'lang.aria': 'Language',
       'footer.about': 'Mods and projects for the Resident Evil series and beyond. Downloads are hosted on GitHub Releases; support lives on Discord.',
       'footer.site': 'Site', 'footer.elsewhere': 'Elsewhere',
-      'footer.copy': '© 2026 KXRN. Fan-made modifications.',
-      'footer.legal': 'Resident Evil is a trademark of CAPCOM. This site is not affiliated with or endorsed by CAPCOM.',
+      'footer.copy': '© 2026 KXRN · Mod Releases',
+      'footer.legal': 'Resident Evil and related names are trademarks of CAPCOM CO., LTD. All game-related trademarks and copyrights belong to their respective owners.',
       'lb.aria': 'Screenshot viewer', 'lb.close': 'Close ✕', 'lb.closeAria': 'Close',
       'lb.prev': 'Previous screenshot', 'lb.next': 'Next screenshot',
 
@@ -104,8 +104,8 @@
       'lang.aria': '언어',
       'footer.about': 'Resident Evil 시리즈를 중심으로 만든 모드와 프로젝트입니다. 다운로드는 GitHub Releases에서, 문의와 지원은 Discord에서 받습니다.',
       'footer.site': '사이트', 'footer.elsewhere': '외부 링크',
-      'footer.copy': '© 2026 KXRN. 팬이 만든 모드입니다.',
-      'footer.legal': 'Resident Evil은 CAPCOM의 상표입니다. 이 사이트는 CAPCOM과 관련이 없으며 CAPCOM의 승인을 받지 않았습니다.',
+      'footer.copy': '© 2026 KXRN · Mod Releases',
+      'footer.legal': 'Resident Evil 및 관련 명칭은 CAPCOM CO., LTD.의 상표입니다. 게임 관련 상표와 저작권은 각 권리자에게 있습니다.',
       'lb.aria': '스크린샷 보기', 'lb.close': '닫기 ✕', 'lb.closeAria': '닫기',
       'lb.prev': '이전 스크린샷', 'lb.next': '다음 스크린샷',
 

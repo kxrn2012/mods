@@ -283,7 +283,7 @@
         <p class="panel__sub mono">${T('panel.releasedOn', human(m.updated))}</p>
         <dl class="specs">
           <dt>${T('panel.game')}</dt><dd>${esc(g.name)}</dd>
-          ${m.download.file ? `<dt>${T('panel.file')}</dt><dd class="mono">${esc(m.download.file)}</dd>` : ''}
+          ${m.download.file || m.download.asset ? `<dt>${T('panel.file')}</dt><dd class="mono">${esc(m.download.file || m.download.asset)}</dd>` : ''}
           ${m.download.size ? `<dt>${T('panel.size')}</dt><dd>${esc(m.download.size)}</dd>` : ''}
           <dt>${T('panel.requires')}</dt><dd>${m.requirements.map(esc).join('<br>') || '—'}</dd>
         </dl>
@@ -444,7 +444,14 @@
 
   // `download.url` (GitHub releases page) opens directly; mods hosted on Nexus link straight to the Files tab;
   // a `download.file` without a link keeps the prototype notice.
+  // GitHub with a saved file name: "<repo>/releases/latest/download/<file>" always serves the newest release's file
+  function ghFile(m) {
+    const repo = ((m.download.url || '').match(/^https:\/\/github\.com\/[^/]+\/[^/]+/i) || [])[0];
+    return repo && m.download.asset ? repo + '/releases/latest/download/' + encodeURIComponent(m.download.asset) : null;
+  }
   function dlButton(m, cls, inner) {
+    const direct = ghFile(m);
+    if (direct) return `<a href="${esc(direct)}" class="${cls}" download>${inner}</a>`;
     if (m.download.url) return `<a href="${esc(m.download.url)}" target="_blank" rel="noopener" class="${cls}">${inner}</a>`;
     if (!m.download.file && m.nexus) return `<a href="${esc(m.nexus)}?tab=files" target="_blank" rel="noopener" class="${cls}">${inner}</a>`;
     return `<button type="button" class="${cls}" data-download="${esc(m.download.file || '')}">${inner}</button>`;

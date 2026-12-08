@@ -7,7 +7,7 @@ window.KXRN.mods = [
     "heroTitle": "Veronica RE:Worked",
     "game": "cvx",
     "status": "released",
-    "version": "b1.2",
+    "version": "b1.3",
     "updated": "2026-12-08",
     "tagline": "Fixed angles, replaced. A free over-the-shoulder camera for Code: Veronica X.",
     "summary": "Play the PS2 Code: Veronica X over the shoulder in PCSX2, with its own launcher.",
@@ -82,7 +82,8 @@ window.KXRN.mods = [
     ],
     "download": {
       "source": "GitHub",
-      "url": "https://github.com/kxrn2012/veronica_reworked/releases/latest"
+      "url": "https://github.com/kxrn2012/veronica_reworked/releases/latest",
+      "asset": "Veronica.REWorked.exe"
     },
     "nexus": null,
     "requirements": [
@@ -109,6 +110,16 @@ window.KXRN.mods = [
       }
     ],
     "changelog": [
+      {
+        "version": "b1.3",
+        "date": "2026-12-08",
+        "notes": [
+          "Added a Ko-fi link to the credits, and the GitHub link now opens the KXRN mods site. Auto-update still comes from GitHub Releases.",
+          "Hid the Debug tab in the camera settings; its values are fixed to the defaults.",
+          "The camera settings tabs are now spaced evenly across the row.",
+          "Lowered the launcher window's minimum height from 650 to 610."
+        ]
+      },
       {
         "version": "b1.2",
         "date": "2026-12-08",
