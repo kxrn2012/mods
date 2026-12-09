@@ -8,3 +8,5 @@
 !/css/
 !/js/
 !/assets/
+# Discord #releases announcements (GitHub Actions): .github/workflows/discord-release.yml
+!/.github/

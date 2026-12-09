@@ -1,0 +1,38 @@
+name: Discord release announcements
+
+# Posts to the Discord #releases channel when publish-site.cmd uploads a js/mods.js
+# in which a released mod has a new version. Webhook: secret DISCORD_RELEASES_WEBHOOK.
+on:
+  push:
+    branches: [main]
+    paths: ['js/mods.js']
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Mod address name (slug) to announce now. Empty = the first released mod.'
+        required: false
+        default: ''
+      test:
+        description: 'Mark the message as a connection test'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Announce changed mods
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          SLUG: ${{ inputs.slug }}
+          TEST: ${{ inputs.test }}
+        run: python3 .github/scripts/discord_release.py
