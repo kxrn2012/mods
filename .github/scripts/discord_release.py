@@ -40,7 +40,17 @@ def parse_mods(text):
 
 
 def parse_games(text):
-    return dict(re.findall(r"id:\s*'([\w-]+)',\s*name:\s*'([^']+)'", text or ""))
+    """{game id: (English name, Korean name)} from js/data.js."""
+    return {gid: (name, ko) for gid, name, ko in re.findall(
+        r"id:\s*'([\w-]+)',\s*name:\s*'([^']+)'(?:,\s*ko:\s*'([^']+)')?", text or "")}
+
+
+def parse_ko(text):
+    """Korean texts keyed by mod slug (js/mods.ko.js); changelog is {version: [notes]}."""
+    if not text:
+        return {}
+    start = text.index("{", text.index("KXRN_KO"))
+    return json.loads(text[start:text.rindex("}") + 1])
 
 
 def is_public(mod):
@@ -77,23 +87,35 @@ def download_link(mod):
     return None
 
 
-def build_embed(kind, mod, games, sha, test=False):
-    version = mod.get("version") or ""
+KIND_KO = {"New release": "신규 출시", "Update": "업데이트", "Release": "배포"}
+
+
+def build_embed(kind, mod, games, ko, sha, test=False):
+    version = str(mod.get("version") or "")
     entry = next((c for c in mod.get("changelog") or []
-                  if str(c.get("version")) == str(version)), None)
-    lines = [f"**{games.get(mod.get('game'), mod.get('game') or '')}**"]
+                  if str(c.get("version")) == version), None)
+    game_en, game_ko = games.get(mod.get("game"), (mod.get("game") or "", ""))
+    ko_mod = ko.get(mod["slug"]) or {}
+    ko_notes = (ko_mod.get("changelog") or {}).get(version) or []
+
+    lines = [f"**{game_en}**"]
     if entry and entry.get("notes"):
-        lines.append("")
         lines += [f"• {n}" for n in entry["notes"]]
+    if game_ko or ko_notes:
+        lines += ["", f"**{game_ko or game_en}**"]
+        lines += [f"• {n}" for n in ko_notes]
     if test:
-        lines += ["", "_Connection test. This message can be deleted._"]
+        lines += ["", "_Connection test. This message can be deleted._",
+                  "_연결 테스트예요. 이 메시지는 지워도 돼요._"]
     page = f"{SITE}#mod-{mod['slug']}"
-    fields = [{"name": "Mod page", "value": f"[Details, requirements and install steps]({page})", "inline": False}]
+    fields = [{"name": "Mod page · 모드 페이지",
+               "value": f"[Details, requirements and install steps · 상세 정보와 설치 방법]({page})",
+               "inline": False}]
     link = download_link(mod)
     if link:
-        fields.append({"name": "Download", "value": link, "inline": False})
+        fields.append({"name": "Download · 다운로드", "value": link, "inline": False})
     embed = {
-        "author": {"name": ("[TEST] " if test else "") + kind},
+        "author": {"name": ("[TEST] " if test else "") + f"{kind} · {KIND_KO.get(kind, kind)}"},
         "title": f"{mod['title']} {version}".strip(),
         "url": page,
         "description": "\n".join(lines)[:4000],
@@ -138,6 +160,7 @@ def main():
     after = a.after or "HEAD"
     new_mods = parse_mods(git_show(after, "js/mods.js")) or []
     games = parse_games(git_show(after, "js/data.js"))
+    ko = parse_ko(git_show(after, "js/mods.ko.js"))
     manual = os.environ.get("EVENT") == "workflow_dispatch" or a.slug or a.test
 
     if manual:
@@ -167,7 +190,7 @@ def main():
     sha = subprocess.run(["git", "rev-parse", after], capture_output=True, text=True).stdout.strip() or "main"
     url = os.environ.get("DISCORD_WEBHOOK_URL", "")
     for kind, mod in todo:
-        embed = build_embed(kind, mod, games, sha, test=a.test)
+        embed = build_embed(kind, mod, games, ko, sha, test=a.test)
         print(f"{kind}: {mod['slug']} {mod.get('version')}")
         if a.dry_run:
             print(json.dumps(embed, ensure_ascii=False, indent=2))
