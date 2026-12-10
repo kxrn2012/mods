@@ -20,7 +20,7 @@ window.KXRN.mods = [
     "features": [
       {
         "title": "Over-the-shoulder camera",
-        "text": "Turn the camera with the right stick or the mouse. Field of view (40–90°), camera speed and acceleration are adjustable."
+        "text": "Turn the camera with the right stick. Field of view (40–90°), camera speed and acceleration are adjustable."
       },
       {
         "title": "Over-the-shoulder aiming",
@@ -50,34 +50,50 @@ window.KXRN.mods = [
     },
     "screenshots": [
       {
-        "scene": "corridor",
-        "seed": 21,
-        "overlay": "shoulder",
-        "caption": "Free camera in the prison corridors"
+        "src": "assets/mods/veronica_reworked/01.webp",
+        "caption": "Over-the-shoulder view in a dark corridor"
       },
       {
-        "scene": "hall",
-        "seed": 4,
-        "overlay": "shoulder",
-        "caption": "Wide framing in large rooms"
+        "src": "assets/mods/veronica_reworked/02.webp",
+        "caption": "Head destruction, not in the original game"
       },
       {
-        "scene": "field",
-        "seed": 8,
-        "overlay": "shoulder",
-        "caption": "Exterior areas with full camera control"
+        "src": "assets/mods/veronica_reworked/03.webp",
+        "caption": "Handgun reticle"
       },
       {
-        "scene": "corridor",
-        "seed": 33,
-        "overlay": "laser",
-        "caption": "Aim mode with laser guide"
+        "src": "assets/mods/veronica_reworked/04.webp",
+        "caption": "Shotgun reticle"
       },
       {
-        "scene": "corridor",
-        "seed": 47,
-        "overlay": "shoulder",
-        "caption": "Collision pull-in near walls"
+        "src": "assets/mods/veronica_reworked/05.webp",
+        "caption": "Bowgun reticle"
+      },
+      {
+        "src": "assets/mods/veronica_reworked/06.webp",
+        "caption": "Ammo HUD and D-pad weapon shortcuts"
+      },
+      {
+        "src": "assets/mods/veronica_reworked/07.webp",
+        "caption": "Light bloom"
+      },
+      {
+        "src": "assets/mods/veronica_reworked/08.webp",
+        "caption": "A hall with the shoulder camera"
+      },
+      {
+        "src": "assets/mods/veronica_reworked/09.webp",
+        "caption": "The same hall with the original fixed camera"
+      },
+      {
+        "src": "assets/mods/veronica_reworked/10.png",
+        "caption": "Launcher (English)",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/mods/veronica_reworked/11.png",
+        "caption": "Launcher (Korean)",
+        "fit": "contain"
       }
     ],
     "download": {
