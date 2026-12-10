@@ -105,7 +105,7 @@ window.KXRN.mods = [
     "requirements": [
       "Windows 10 or later (64-bit)",
       "Game ISO: Japanese Biohazard Code: Veronica Kanzenban (SLPM-65022) or North American Resident Evil Code: Veronica X (SLUS-20184)",
-      "PCSX2: the launcher installs it, or uses the one you already have"
+      "PCSX2 v2.0 or later (needs the 'Enable 128MB RAM' option): the launcher installs it, or uses the one you already have"
     ],
     "install": [
       {

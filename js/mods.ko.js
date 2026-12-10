@@ -481,7 +481,7 @@ window.KXRN_KO = {
     "requirements": [
       "Windows 10 이상 (64비트)",
       "게임 ISO: 바이오하자드 코드: 베로니카 완전판 일본판(SLPM-65022) 또는 북미판(SLUS-20184)",
-      "PCSX2: 런처가 새로 설치하거나 이미 설치된 PCSX2를 사용합니다"
+      "PCSX2 v2.0 이상 ('Enable 128MB RAM' 옵션이 필요합니다): 런처가 새로 설치하거나 이미 설치된 PCSX2를 사용합니다"
     ],
     "install": [
       {
