@@ -9,26 +9,25 @@ window.KXRN.mods = [
     "status": "released",
     "version": "b1.80",
     "updated": "2026-12-10",
-    "tagline": "Fixed angles, replaced. A free over-the-shoulder camera for Code: Veronica X.",
+    "tagline": "Play the classic Resident Evil Code: Veronica like a modern RE Engine Resident Evil!",
     "summary": "Play the PS2 Code: Veronica X over the shoulder in PCSX2, with its own launcher.",
     "description": [
-      "Veronica RE:Worked lets you play the PS2 version of Resident Evil Code: Veronica X in PCSX2 with an over-the-shoulder third-person camera. You move and aim from behind the character instead of through fixed camera angles, while the original map layout, enemy placement and story flow stay as they were.",
-      "The camera and aiming run inside the game itself. Weapon-specific reticles, an ammo HUD, weapon shortcuts, hold-to-fire and screen effects such as bloom and color grading come with it, while cutscenes and scripted scenes keep the original cameras.",
-      "Everything starts from a single launcher. Download one EXE and run it: it walks you through setting up PCSX2 and your controller, and Korean players can build a Korean version from a Japanese ISO. New versions are installed automatically when you start the game. Game ISO files are not included.",
-      "The latest version is available on GitHub, and development news is shared on Discord."
+      "Veronica RE:Worked is a mod that lets you play the PS2 version of Resident Evil Code: Veronica X in PCSX2 with an over-the-shoulder third-person camera. The original's fixed CCTV-style view now plays like the latest Resident Evil games. The original map layout, enemy placement and story flow stay as they were.",
+      "Everything starts from a single launcher. Download one EXE and run it: it walks you through setting up PCSX2 and your controller, and Korean players can build a Korean version from a Japanese ISO. New versions are installed automatically when you start the game.",
+      "Playing with a gamepad is recommended."
     ],
     "features": [
       {
-        "title": "Over-the-shoulder camera",
-        "text": "Turn the camera with the right stick. Field of view (40–90°), camera speed and acceleration are adjustable."
+        "title": "RE Engine-style shoulder camera",
+        "text": "Move with an over-the-shoulder view just like the latest Resident Evil games. Turn the camera freely with the gamepad's right stick, and tune the field of view (40–90°), camera speed and acceleration to your liking."
       },
       {
         "title": "Over-the-shoulder aiming",
-        "text": "Aiming switches to a dedicated shoulder camera with reticles made for each weapon, such as the bowgun and shotgun. Hold the fire button to keep shooting."
+        "text": "Press aim and the view switches to an over-the-shoulder aiming camera, just like the modern games. Each weapon, such as the bowgun and shotgun, has its own reticle, and holding the fire button keeps shooting. Head destruction, which the original game never had, is now in as well."
       },
       {
         "title": "Ammo HUD and weapon shortcuts",
-        "text": "Shows the ammo left in your current weapon and lets you switch weapons with shortcut keys."
+        "text": "Shows the ammo left in your current weapon on screen, and lets you switch weapons instantly with D-pad shortcuts, without opening the menu."
       },
       {
         "title": "Screen effects",
@@ -105,12 +104,13 @@ window.KXRN.mods = [
     "requirements": [
       "Windows 10 or later (64-bit)",
       "Game ISO: Japanese Biohazard Code: Veronica Kanzenban (SLPM-65022) or North American Resident Evil Code: Veronica X (SLUS-20184)",
-      "PCSX2 v2.0 or later (needs the 'Enable 128MB RAM' option): the launcher installs it, or uses the one you already have"
+      "PCSX2 v2.0 or later (needs the 'Enable 128MB RAM' option): the launcher installs it, or uses the one you already have",
+      "Gamepad (recommended)"
     ],
     "install": [
       {
         "title": "Download",
-        "text": "Use the download button to get Veronica REWorked.exe from GitHub and put it in any folder. There is nothing else to install."
+        "text": "Use the download button to get Veronica.REWorked.exe from the latest GitHub release and put it in any folder. There is nothing else to install. Game ISO files are not included."
       },
       {
         "title": "Set up PCSX2",
@@ -122,7 +122,7 @@ window.KXRN.mods = [
       },
       {
         "title": "Play",
-        "text": "Press 'Start game' to open the game in PCSX2. If a new version is out, the launcher updates itself first."
+        "text": "Press 'Start Game' to open the game in PCSX2. If a new version is out, the launcher updates itself first."
       }
     ],
     "changelog": [
