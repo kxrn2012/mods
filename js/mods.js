@@ -7,8 +7,8 @@ window.KXRN.mods = [
     "heroTitle": "Veronica RE:Worked",
     "game": "cvx",
     "status": "released",
-    "version": "b1.6",
-    "updated": "2026-12-09",
+    "version": "b1.80",
+    "updated": "2026-12-10",
     "tagline": "Fixed angles, replaced. A free over-the-shoulder camera for Code: Veronica X.",
     "summary": "Play the PS2 Code: Veronica X over the shoulder in PCSX2, with its own launcher.",
     "description": [
@@ -126,6 +126,13 @@ window.KXRN.mods = [
       }
     ],
     "changelog": [
+      {
+        "version": "b1.80",
+        "date": "2026-12-10",
+        "notes": [
+          "Optimizations and improvements"
+        ]
+      },
       {
         "version": "b1.6",
         "date": "2026-12-09",
