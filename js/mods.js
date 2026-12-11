@@ -10,20 +10,20 @@ window.KXRN.mods = [
     "version": "b1.80",
     "updated": "2026-12-10",
     "tagline": "Play the classic Resident Evil Code: Veronica like a modern RE Engine Resident Evil!",
-    "summary": "Play the PS2 Code: Veronica X over the shoulder in PCSX2, with its own launcher.",
+    "summary": "Play the PS2 Code: Veronica X in PCSX2 in a modern RE style, with its own launcher.",
     "description": [
-      "Veronica RE:Worked is a mod that lets you play the PS2 version of Resident Evil Code: Veronica X in PCSX2 with an over-the-shoulder third-person camera. The original's fixed CCTV-style view now plays like the latest Resident Evil games. The original map layout, enemy placement and story flow stay as they were.",
+      "Veronica RE:Worked is a mod that lets you play the PS2 version of Resident Evil Code: Veronica X in PCSX2 with a third-person shoulder camera. The original's fixed CCTV-style view now plays like the latest Resident Evil games. The original map layout, enemy placement and story flow stay as they were.",
       "Everything starts from a single launcher. Download one EXE and run it: it walks you through setting up PCSX2 and your controller, and Korean players can build a Korean version from a Japanese ISO. New versions are installed automatically when you start the game.",
       "Playing with a gamepad is recommended."
     ],
     "features": [
       {
         "title": "RE Engine-style shoulder camera",
-        "text": "Move with an over-the-shoulder view just like the latest Resident Evil games. Turn the camera freely with the gamepad's right stick, and tune the field of view (40–90°), camera speed and acceleration to your liking."
+        "text": "Move with a third-person shoulder view just like the latest Resident Evil games. Turn the camera freely with the gamepad's right stick, and tune the field of view (40–90°), camera speed and acceleration to your liking."
       },
       {
-        "title": "Over-the-shoulder aiming",
-        "text": "Press aim and the view switches to an over-the-shoulder aiming camera, just like the modern games. Each weapon, such as the bowgun and shotgun, has its own reticle, and holding the fire button keeps shooting. Head destruction, which the original game never had, is now in as well."
+        "title": "Modern RE-style aiming",
+        "text": "Press aim and the view switches to a dedicated aiming camera, just like the modern games. Each weapon, such as the bowgun and shotgun, has its own reticle, and holding the fire button keeps shooting. Head destruction, which the original game never had, is now in as well."
       },
       {
         "title": "Ammo HUD and weapon shortcuts",
@@ -50,7 +50,7 @@ window.KXRN.mods = [
     "screenshots": [
       {
         "src": "assets/mods/veronica_reworked/01.webp",
-        "caption": "Over-the-shoulder view in a dark corridor"
+        "caption": "Shoulder view in a dark corridor"
       },
       {
         "src": "assets/mods/veronica_reworked/02.webp",
