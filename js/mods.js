@@ -7,8 +7,8 @@ window.KXRN.mods = [
     "heroTitle": "Veronica RE:Worked",
     "game": "cvx",
     "status": "released",
-    "version": "b1.80",
-    "updated": "2026-12-10",
+    "version": "v1.0",
+    "updated": "2026-12-11",
     "tagline": "Play the classic Resident Evil Code: Veronica like a modern RE Engine Resident Evil!",
     "summary": "Play the PS2 Code: Veronica X in PCSX2 in a modern RE style, with its own launcher.",
     "description": [
@@ -127,75 +127,10 @@ window.KXRN.mods = [
     ],
     "changelog": [
       {
-        "version": "b1.80",
-        "date": "2026-12-10",
+        "version": "v1.0",
+        "date": "2026-12-11",
         "notes": [
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "b1.6",
-        "date": "2026-12-09",
-        "notes": [
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "b1.3",
-        "date": "2026-12-08",
-        "notes": [
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "b1.2",
-        "date": "2026-12-08",
-        "notes": [
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "b1.1",
-        "date": "2026-12-08",
-        "notes": [
-          "Hold to keep firing, faster weapon firing",
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "b1.0",
-        "date": "2026-12-08",
-        "notes": [
-          "First public release",
-          "Automatic updates",
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "0.27.147",
-        "date": "2026-12-08",
-        "notes": [
-          "Adjustable field of view (FOV)",
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "0.27.142",
-        "date": "2026-12-07",
-        "notes": [
-          "New launcher design in Korean, Japanese and English",
-          "Build a Korean version from the Japanese ISO",
-          "Automatic PCSX2 setup and controller mapping",
-          "Optimizations and improvements"
-        ]
-      },
-      {
-        "version": "0.27.126",
-        "date": "2026-12-06",
-        "notes": [
-          "Color grading, film grain and light bloom",
-          "Improved bowgun and shotgun reticles",
-          "Optimizations and improvements"
+          "Official release"
         ]
       }
     ],
