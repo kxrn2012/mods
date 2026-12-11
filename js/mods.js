@@ -13,6 +13,7 @@ window.KXRN.mods = [
     "summary": "Play the PS2 Code: Veronica X in PCSX2 in a modern RE style, with its own launcher.",
     "description": [
       "Veronica RE:Worked is a mod that lets you play the PS2 version of Resident Evil Code: Veronica X in PCSX2 with a third-person shoulder camera. The original's fixed CCTV-style view now plays like the latest Resident Evil games. The original map layout, enemy placement and story flow stay as they were.",
+      "Always wanted to try Code: Veronica but gave up on the clunky tank controls and fixed cameras of classic Resident Evil? This is a great chance to finally experience the masterpiece with modern controls.",
       "Everything starts from a single launcher. Download one EXE and run it: it walks you through setting up PCSX2 and your controller, and Korean players can build a Korean version from a Japanese ISO. New versions are installed automatically when you start the game.",
       "Playing with a gamepad is recommended."
     ],
@@ -42,10 +43,10 @@ window.KXRN.mods = [
       "src": "assets/mods/veronica_reworked/key.jpg"
     },
     "video": {
-      "title": "Veronica RE:Worked",
-      "duration": "16:09",
-      "id": "SStExnIb1yg",
-      "url": "https://www.youtube.com/watch?v=SStExnIb1yg"
+      "title": "Veronica REWorked Release Trailer",
+      "duration": "0:28",
+      "id": "1zDqsBkGrHQ",
+      "url": "https://www.youtube.com/watch?v=1zDqsBkGrHQ"
     },
     "screenshots": [
       {
