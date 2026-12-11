@@ -1,10 +1,12 @@
-# Only the public site goes to GitHub (https://kxrn2012.github.io/mods/).
+# Only the public site goes to GitHub (https://kxrn.dev/).
 # The admin page, notes, design references and local tools stay on this PC.
 /*
 !/.gitignore
 !/.nojekyll
 !/index.html
 !/yt-info.html
+# GitHub Pages custom domain (kxrn.dev)
+!/CNAME
 !/css/
 !/js/
 !/assets/

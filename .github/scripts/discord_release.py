@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 
-SITE = "https://kxrn2012.github.io/mods/"
+SITE = "https://kxrn.dev/"
 REPO_RAW = "https://raw.githubusercontent.com/kxrn2012/mods"
 COLOR = 0xE6E6E6
 MAX_POSTS = 10  # a bulk data change should never flood the channel
@@ -135,7 +135,7 @@ def post(url, embed):
     body = json.dumps({"embeds": [embed], "allowed_mentions": {"parse": []}}).encode()
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "Content-Type": "application/json",
-        "User-Agent": "KXRN-release-notifier (https://kxrn2012.github.io/mods/, 1.0)",
+        "User-Agent": "KXRN-release-notifier (https://kxrn.dev/, 1.0)",
     })
     for attempt in range(3):
         try:
