@@ -416,6 +416,11 @@ html:lang(ko) .display { letter-spacing: -.02em; line-height: 1.05; }
 .lb__stage { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; padding: 0 16px; min-height: 0; }
 .lb__frame { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; }
 .lb__img { width: min(100%, calc((100vh - 170px) * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; animation: fade .3s ease both; }
+.lb__img--next { animation-name: slide-next; }
+.lb__img--prev { animation-name: slide-prev; }
+@keyframes slide-next { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes slide-prev { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+.lb__stage { touch-action: pan-y pinch-zoom; }
 .lb__nav { justify-self: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 18px; transition: border-color .2s, background .2s; }
 .lb__nav:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
 .lb__cap { text-align: center; padding: 18px var(--gut) 26px; color: var(--text-2); }

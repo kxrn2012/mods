@@ -625,11 +625,11 @@
     showShot(i);
     $('[data-lb-close]').focus();
   }
-  function showShot(i) {
+  function showShot(i, dir) {
     const list = lbMod.screenshots;
     lbIdx = (i + list.length) % list.length;
     const s = list[lbIdx];
-    $('[data-lb-frame]').innerHTML = `<div class="grain lb__img">${Art.render(s, s.caption)}</div>`;
+    $('[data-lb-frame]').innerHTML = `<div class="grain lb__img${dir ? ' lb__img--' + dir : ''}">${Art.render(s, s.caption)}</div>`;
     $('[data-lb-cap]').textContent = s.caption;
     $('[data-lb-count]').textContent = `${pad(lbIdx + 1)} / ${pad(list.length)} — ${lbMod.title}`;
   }
@@ -640,14 +640,26 @@
     if (lbReturn) lbReturn.focus();
   }
   $('[data-lb-close]').addEventListener('click', closeLightbox);
-  $('[data-lb-prev]').addEventListener('click', () => showShot(lbIdx - 1));
-  $('[data-lb-next]').addEventListener('click', () => showShot(lbIdx + 1));
+  $('[data-lb-prev]').addEventListener('click', () => showShot(lbIdx - 1, 'prev'));
+  $('[data-lb-next]').addEventListener('click', () => showShot(lbIdx + 1, 'next'));
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__stage')) closeLightbox(); });
+  // Phones: swipe left / right on the picture to change screenshots (the arrow buttons are hidden there).
+  let swipe = null;
+  lb.addEventListener('touchstart', e => {
+    swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (!swipe || lb.hidden) return;
+    const t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    showShot(lbIdx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+  }, { passive: true });
   document.addEventListener('keydown', e => {
     if (!lb.hidden) {
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showShot(lbIdx - 1);
-      if (e.key === 'ArrowRight') showShot(lbIdx + 1);
+      if (e.key === 'ArrowLeft') showShot(lbIdx - 1, 'prev');
+      if (e.key === 'ArrowRight') showShot(lbIdx + 1, 'next');
       if (e.key === 'Tab') {
         const f = $$('button', lb); const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
