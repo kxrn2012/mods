@@ -168,13 +168,23 @@
 
   const scenes = { corridor, hall, field };
 
-  function render(spec, alt) {
+  // Lighter copies made by tools/build_site.py before each upload: assets/opt/<slug>/<name>-800.webp / -1600.webp.
+  // `size` 'sm' = cards, thumbnails, gallery; 'lg' = hero and the screenshot viewer. If the copy is missing
+  // (a picture just added in the admin), the <img> falls back to the original file.
+  function optSrc(src, size) {
+    const m = size && /^assets\/mods\/([^/]+)\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
+    return m ? `assets/opt/${m[1]}/${m[2]}-${size === 'lg' ? 1600 : 800}.webp` : src;
+  }
+
+  function render(spec, alt, size) {
     spec = spec || {};
     if (spec.src) {
       // `pos` = CSS object-position, e.g. "70% 40%": keeps the subject in frame when narrow screens crop the image.
       // `fit: 'contain'` = show the whole picture on black (UI captures, odd aspect ratios) instead of cropping it.
       const css = (spec.pos ? `object-position:${spec.pos};` : '') + (spec.fit ? `object-fit:${spec.fit};` : '');
-      return `<img src="${spec.src}" alt="${alt || ''}" loading="lazy" decoding="async"${css ? ` style="${css}"` : ''}>`;
+      const src = optSrc(spec.src, size);
+      const back = src !== spec.src ? ` onerror="this.onerror=null;this.src='${spec.src}'"` : '';
+      return `<img src="${src}" alt="${alt || ''}" loading="lazy" decoding="async"${back}${css ? ` style="${css}"` : ''}>`;
     }
     const id = `art${++uid}_`;
     const r = rng(spec.seed || 1);

@@ -38,7 +38,7 @@
     const g = gameOf(m.game);
     return `
     <a class="card reveal" href="#mod-${m.slug}">
-      <div class="card__media grain">${Art.render(m.art, m.title)}${status(m)}</div>
+      <div class="card__media grain">${Art.render(m.art, m.title, 'sm')}${status(m)}</div>
       <div class="card__body">
         <span class="card__game">${esc(g.name)}</span>
         <h3 class="card__title">${esc(m.title)}</h3>
@@ -52,7 +52,7 @@
     const g = gameOf(m.game);
     return `
     <a class="mrow reveal" href="#mod-${m.slug}">
-      <div class="mrow__thumb grain">${Art.render(m.art, m.title)}</div>
+      <div class="mrow__thumb grain">${Art.render(m.art, m.title, 'sm')}</div>
       <div class="mrow__title"><strong>${esc(m.title)}</strong><span>${esc(m.summary)}</span></div>
       <span class="mrow__game">${esc(g.name)}</span>
       <span class="mrow__ver mono">${ver(m.version)}</span>
@@ -72,7 +72,7 @@
     <li>
       <a class="rel reveal" href="#mod-${r.mod.slug}--changelog">
         <span class="rel__date mono">${dot(r.date)}</span>
-        <span class="rel__thumb grain" aria-hidden="true">${Art.render(r.mod.art, '')}</span>
+        <span class="rel__thumb grain" aria-hidden="true">${Art.render(r.mod.art, '', 'sm')}</span>
         <span class="rel__mod"><strong>${esc(r.mod.title)}</strong><em>${esc(gameOf(r.mod.game).name)}</em></span>
         <span class="rel__ver mono">${ver(r.version)}${r.dev ? `<i class="tag">${T('devBuild')}</i>` : ''}</span>
         <span class="rel__note">${esc(r.notes.join(' · '))}</span>
@@ -95,7 +95,7 @@
       <div class="feats" role="region" aria-label="${T('home.featuredList')}">
         ${featured.map((m, i) => `
         <article class="feat${m.art.titled ? ' feat--titled' : ''}">
-          <div class="feat__media grain">${Art.render(m.art, m.title)}</div>
+          <div class="feat__media grain">${Art.render(m.art, m.title, 'lg')}</div>
           <div class="feat__shade"></div>
           <div class="wrap feat__inner${i ? ' reveal' : ''}"><div class="feat__copy">
             <p class="eyebrow"><span class="mono">${pad(i + 1)} / ${pad(featured.length)}</span> <span class="eyebrow__sep">/</span> ${T('home.featured')} <span class="eyebrow__sep">/</span> ${esc(gameOf(m.game).name)}</p>
@@ -216,11 +216,12 @@
     $$('[data-status]').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === s.status));
     $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === s.view));
 
-    const q = s.q.trim().toLowerCase();
+    // Every word must match somewhere in the mod's English or Korean text (title, summary, features, game names).
+    const words = s.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let list = D.mods.filter(m =>
       (s.game === 'all' || m.game === s.game) &&
       (s.status === 'all' || m.status === s.status) &&
-      (!q || [m.title, m.summary, gameOf(m.game).name, gameOf(m.game).abbr].join(' ').toLowerCase().includes(q))
+      (!words.length || words.every(w => I18N.searchText(m.slug).includes(w)))
     );
     list.sort(s.sort === 'name' ? (a, b) => a.title.localeCompare(b.title) : byUpdated);
 
@@ -279,6 +280,7 @@
         </dl>
         <a href="#" class="btn btn--primary btn--block" data-ext="discord">${T('panel.follow')} <span class="arr">↗</span></a>
         <p class="panel__note">${T('panel.devNote')}</p>
+        <button type="button" class="panel__help panel__share" data-share>${T('panel.share')} <span aria-hidden="true">⧉</span></button>
       </div>` : `
       <div class="panel">
         <p class="panel__label">${T('panel.latest')}</p>
@@ -293,6 +295,7 @@
         ${dlButton(m, 'btn btn--primary btn--block btn--dl', `<span class="btn__l">${T('panel.download', `<span class="vname">${ver(m.version)}</span>`)}</span><span class="btn__s mono">${esc(m.download.source)}</span>`)}
         ${m.nexus && m.download.file ? `<a href="${esc(m.nexus)}" target="_blank" rel="noopener" class="btn btn--ghost btn--block">${T('panel.nexus')} <span class="arr">↗</span></a>` : ''}
         <a href="#" class="panel__help" data-ext="discord">${T('panel.help')} <span>↗</span></a>
+        <button type="button" class="panel__help panel__share" data-share>${T('panel.share')} <span aria-hidden="true">⧉</span></button>
       </div>`;
 
     app.innerHTML = `
@@ -300,7 +303,7 @@
       ${m.art.titled ? `
       <section class="dhero dhero--poster">
         <div class="poster">
-          <div class="poster__img grain">${Art.render(m.art, m.title)}</div>
+          <div class="poster__img grain">${Art.render(m.art, m.title, 'lg')}</div>
           <div class="poster__text">
             <nav class="crumbs mono" aria-label="${T('crumbs')}"><a href="#mods">${T('nav.mods')}</a><span>/</span><a href="#mods-${g.id}">${esc(g.name)}</a></nav>
             <h1 class="sr">${esc(m.title)}</h1>
@@ -310,7 +313,7 @@
         </div>
       </section>` : `
       <section class="dhero">
-        <div class="dhero__media grain">${Art.render(m.art, m.title)}</div>
+        <div class="dhero__media grain">${Art.render(m.art, m.title, 'lg')}</div>
         <div class="dhero__shade"></div>
         <div class="wrap dhero__inner">
           <nav class="crumbs mono" aria-label="${T('crumbs')}"><a href="#mods">${T('nav.mods')}</a><span>/</span><a href="#mods-${g.id}">${esc(g.name)}</a></nav>
@@ -342,7 +345,7 @@
           <section class="dsec" id="s-video">
             ${head('video', T('sec.video'))}
             <div class="video grain" data-video>
-              ${m.video.id ? ytThumb(m.video.id, m.video.title) : Art.render(m.screenshots[0] || m.art, m.video.title)}
+              ${m.video.id ? ytThumb(m.video.id, m.video.title) : Art.render(m.screenshots[0] || m.art, m.video.title, 'lg')}
               <button type="button" class="video__play" data-play aria-label="${esc(T('video.play', m.video.title))}"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
               <div class="video__cap"><span>${esc(m.video.title)}</span><span class="mono">${m.video.duration ? esc(m.video.duration) + ' · ' : ''}YouTube</span></div>
             </div>
@@ -352,7 +355,7 @@
           <section class="dsec" id="s-screens">
             ${head('screens', T('sec.screens'))}
             <div class="gallery gallery--${Math.min(m.screenshots.length, 5)}">
-              ${m.screenshots.map((s, k) => `<button type="button" class="shot grain" data-shot="${k}" aria-label="${esc(T('shot.open', k + 1, s.caption))}">${Art.render(s, s.caption)}<span class="shot__n mono">${pad(k + 1)}</span></button>`).join('')}
+              ${m.screenshots.map((s, k) => `<button type="button" class="shot grain" data-shot="${k}" aria-label="${esc(T('shot.open', k + 1, s.caption))}">${Art.render(s, s.caption, 'sm')}<span class="shot__n mono">${pad(k + 1)}</span></button>`).join('')}
             </div>
           </section>` : ''}
 
@@ -419,12 +422,12 @@
 
       <nav class="pager wrap" aria-label="${T('pager.aria')}">
         <a href="#mod-${prev.slug}" class="pager__item">
-          <div class="pager__thumb grain">${Art.render(prev.art, prev.title)}</div>
+          <div class="pager__thumb grain">${Art.render(prev.art, prev.title, 'sm')}</div>
           <div><span class="mono">${T('pager.prev')}</span><strong>${esc(prev.title)}</strong><em>${esc(gameOf(prev.game).name)}</em></div>
         </a>
         <a href="#mod-${next.slug}" class="pager__item pager__item--next">
           <div><span class="mono">${T('pager.next')}</span><strong>${esc(next.title)}</strong><em>${esc(gameOf(next.game).name)}</em></div>
-          <div class="pager__thumb grain">${Art.render(next.art, next.title)}</div>
+          <div class="pager__thumb grain">${Art.render(next.art, next.title, 'sm')}</div>
         </a>
       </nav>
     </div>`;
@@ -437,6 +440,7 @@
       if (s) return openLightbox(m, +s.dataset.shot);
       const p = e.target.closest('[data-play]');
       if (p) return playVideo(m, p.closest('[data-video]'));
+      if (e.target.closest('[data-share]')) return copyShareLink(m);
     };
     app.addEventListener('click', onClick);
     onCleanup(() => app.removeEventListener('click', onClick));
@@ -446,6 +450,22 @@
   }
 
   // `download.url` (GitHub releases page) opens directly; mods hosted on Nexus link straight to the Files tab;
+  // Share link: kxrn.dev/m/<slug>/ (Korean page: .../ko/) is a small page made by tools/build_site.py whose
+  // <meta> tags give X, Discord and Reddit this mod's own preview card; it then opens #mod-<slug> here.
+  function copyShareLink(m) {
+    const url = `https://kxrn.dev/m/${m.slug}/${I18N.lang === 'ko' ? 'ko/' : ''}`;
+    const done = () => toast(T('share.copied'));
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (_) { toast(esc(url)); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
+    else fallback();
+  }
+
   // a `download.file` without a link keeps the prototype notice.
   // GitHub with a saved file name: "<repo>/releases/latest/download/<file>" always serves the newest release's file
   function ghFile(m) {
@@ -629,7 +649,7 @@
     const list = lbMod.screenshots;
     lbIdx = (i + list.length) % list.length;
     const s = list[lbIdx];
-    $('[data-lb-frame]').innerHTML = `<div class="grain lb__img${dir ? ' lb__img--' + dir : ''}">${Art.render(s, s.caption)}</div>`;
+    $('[data-lb-frame]').innerHTML = `<div class="grain lb__img${dir ? ' lb__img--' + dir : ''}">${Art.render(s, s.caption, 'lg')}</div>`;
     $('[data-lb-cap]').textContent = s.caption;
     $('[data-lb-count]').textContent = `${pad(lbIdx + 1)} / ${pad(list.length)} — ${lbMod.title}`;
   }

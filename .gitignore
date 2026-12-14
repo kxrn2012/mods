@@ -7,6 +7,8 @@
 !/yt-info.html
 # GitHub Pages custom domain (kxrn.dev)
 !/CNAME
+# Share pages with per-mod link previews (made by tools/build_site.py; tools/ stays local)
+!/m/
 !/css/
 !/js/
 !/assets/

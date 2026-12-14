@@ -71,7 +71,7 @@
       'panel.follow': 'Follow on Discord', 'panel.devNote': 'Dev builds and progress updates are shared with testers on Discord.',
       'panel.latest': 'Latest version', 'panel.releasedOn': d => `Released ${d}`,
       'panel.file': 'File', 'panel.size': 'Size', 'panel.requires': 'Requires',
-      'panel.download': v => `Download ${v}`, 'panel.nexus': 'View on Nexus Mods', 'panel.help': 'Need help? Ask on Discord',
+      'panel.download': v => `Download ${v}`, 'panel.nexus': 'View on Nexus Mods', 'panel.help': 'Need help? Ask on Discord', 'panel.share': 'Copy share link', 'share.copied': 'Link copied. It shows this mod\'s preview on X, Discord and Reddit.',
       'progress.done': 'Done', 'progress.active': 'In progress', 'progress.todo': 'Planned',
       'progress.pct': p => `${p}% complete`,
       'progress.note': 'Installation instructions will be published with the first public release.',
@@ -151,7 +151,7 @@
       'panel.follow': 'Discord에서 소식 받기', 'panel.devNote': '개발 빌드와 진행 소식은 Discord에서 테스터에게 공유합니다.',
       'panel.latest': '최신 버전', 'panel.releasedOn': d => `${d} 출시`,
       'panel.file': '파일', 'panel.size': '크기', 'panel.requires': '필요 항목',
-      'panel.download': v => `${v} 다운로드`, 'panel.nexus': 'Nexus Mods에서 보기', 'panel.help': '도움이 필요하면 Discord에 문의',
+      'panel.download': v => `${v} 다운로드`, 'panel.nexus': 'Nexus Mods에서 보기', 'panel.help': '도움이 필요하면 Discord에 문의', 'panel.share': '공유 링크 복사', 'share.copied': '링크를 복사했어요. X, Discord, Reddit에 붙이면 이 모드의 미리보기 카드가 나와요.',
       'progress.done': '완료', 'progress.active': '진행 중', 'progress.todo': '예정',
       'progress.pct': p => `${p}% 완료`,
       'progress.note': '설치 방법은 첫 공개 릴리스와 함께 안내합니다.',
@@ -230,7 +230,17 @@
     applyStatic();
   }
 
+  // Mods page search: one text per mod in both languages, so an English or a Korean word finds it on either page.
+  const searchText = {};
+  base.forEach(m => {
+    const o = (window.KXRN_KO && window.KXRN_KO[m.slug]) || {};
+    const g = baseGames.find(x => x.id === m.game) || {};
+    searchText[m.slug] = [m.title, m.heroTitle, m.tagline, m.summary, g.name, g.ko, g.abbr, m.slug.replace(/[-_]/g, ' '),
+      ...(m.features || []).map(f => f.title), o.heroTitle, o.tagline, o.summary, ...(o.features || []).map(f => f && f.title)]
+      .filter(Boolean).join(' ').toLowerCase();
+  });
+
   window.T = T;
-  window.I18N = { set, get lang() { return lang; } };
+  window.I18N = { set, get lang() { return lang; }, searchText: slug => searchText[slug] || '' };
   set(lang, false);
 })();

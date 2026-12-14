@@ -107,7 +107,7 @@ def build_embed(kind, mod, games, ko, sha, test=False):
     if test:
         lines += ["", "_Connection test. This message can be deleted._",
                   "_연결 테스트예요. 이 메시지는 지워도 돼요._"]
-    page = f"{SITE}#mod-{mod['slug']}"
+    page = f"{SITE}m/{mod['slug']}/"  # share page (tools/build_site.py) with this mod's preview card
     fields = [{"name": "Mod page · 모드 페이지",
                "value": f"[Details, requirements and install steps · 상세 정보와 설치 방법]({page})",
                "inline": False}]

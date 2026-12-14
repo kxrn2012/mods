@@ -384,6 +384,7 @@ html:lang(ko) .display { letter-spacing: -.02em; line-height: 1.05; }
 .panel .btn + .btn { margin-top: 10px; }
 .panel__help { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); transition: color .2s; }
 .panel__help:hover { color: #fff; }
+.panel__share { width: 100%; margin-top: 0; text-align: left; font: inherit; font-size: 14px; }
 .panel__note { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .pbar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 18px; }
 .pbar i { display: block; height: 2px; background: var(--line-2); }
