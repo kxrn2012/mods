@@ -135,6 +135,20 @@ html:lang(ko) .display { letter-spacing: -.02em; line-height: 1.05; }
 .feat + .feat { border-top: 1px solid var(--line); }
 .feat__media { position: absolute; inset: 0; }
 .feat--titled .feat__media img { object-position: left center; } /* key art has its title on the left: crop from the right on screens narrower than 16:9 */
+/* Spotlight (very top of Home): the same big screens side by side in one row, sliding left / right */
+.spot { position: relative; overflow: hidden; background: #000; }
+.spot__track { display: flex; transition: transform .7s cubic-bezier(.22, .7, .18, 1); will-change: transform; }
+.spot__track > .feat { flex: 0 0 100%; border-top: 0; }
+.spot + .feats > .feat:first-child { border-top: 1px solid var(--line); }
+.spot--multi .feat__inner { padding-bottom: 104px; }
+.spot__nav { position: absolute; left: 0; right: 0; bottom: 32px; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 2; }
+.spot__arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(10, 10, 10, .35); color: #fff; font-size: 16px; transition: border-color .2s, background .2s; }
+.spot__arrow:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
+.spot__dots { display: flex; gap: 4px; }
+.spot__dot { width: 36px; height: 44px; display: grid; place-items: center; }
+.spot__dot i { display: block; width: 24px; height: 2px; background: rgba(255, 255, 255, .3); transition: background .3s, width .3s; }
+.spot__dot:hover i { background: rgba(255, 255, 255, .6); }
+.spot__dot[aria-current="true"] i { width: 32px; background: #fff; }
 .feat__shade, .dhero__shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, rgba(10, 10, 10, .78) 26%, rgba(10, 10, 10, .12) 62%, rgba(10, 10, 10, .5) 100%); }
 .feat__inner { position: relative; padding-bottom: 64px; }
 /* key art with the mod title drawn on its left: the site's copy sits on the right so it never covers that title */
@@ -464,6 +478,9 @@ html:lang(ko) .display { letter-spacing: -.02em; line-height: 1.05; }
   .menu-btn { display: inline-flex; }
   .feat { min-height: 640px; }
   .feat__inner { padding-bottom: 40px; }
+  .spot--multi .feat__inner { padding-bottom: 84px; }
+  .spot__nav { bottom: 20px; }
+  .spot__arrow { display: none; } /* phones: swipe */
   .feat--titled .feat__copy { margin-left: 0; max-width: none; } /* phones: the image sits whole on top, copy below it */
   .detail { grid-template-columns: 1fr; grid-template-areas: "aside" "main"; padding-top: 32px; gap: 56px; }
   .panel { position: static; }

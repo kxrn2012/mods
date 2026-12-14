@@ -82,23 +82,16 @@
 
   /* ---------- views ---------- */
   function viewHome() {
-    // featured mods at the top of Home, in the order listed in js/featured.js (edited with admin.html)
+    // Top of Home (js/featured.js, edited with admin.html): the spotlight = one screen sliding between mods,
+    // then the featured mods as big screens stacked under it. A mod may be in both.
+    const spot = (window.KXRN_SPOTLIGHT || []).map(modOf).filter(Boolean);
     const featured = (window.KXRN_FEATURED || []).map(modOf).filter(Boolean);
-    // newest 5, at most 3 per mod (one busy mod must not fill the whole list)
-    const perMod = new Map();
-    const releases = allReleases().filter(r => { const n = (perMod.get(r.mod) || 0) + 1; perMod.set(r.mod, n); return n <= 3; }).slice(0, 5);
-    const mods = D.mods.slice().sort(byUpdated);
-
-    app.innerHTML = `
-    <div class="page">
-      <h1 class="sr">${T('meta.title')}</h1>
-      <div class="feats" role="region" aria-label="${T('home.featuredList')}">
-        ${featured.map((m, i) => `
+    const featHtml = (m, i, n, label, reveal) => `
         <article class="feat${m.art.titled ? ' feat--titled' : ''}">
           <div class="feat__media grain">${Art.render(m.art, m.title, 'lg')}</div>
           <div class="feat__shade"></div>
-          <div class="wrap feat__inner${i ? ' reveal' : ''}"><div class="feat__copy">
-            <p class="eyebrow"><span class="mono">${pad(i + 1)} / ${pad(featured.length)}</span> <span class="eyebrow__sep">/</span> ${T('home.featured')} <span class="eyebrow__sep">/</span> ${esc(gameOf(m.game).name)}</p>
+          <div class="wrap feat__inner${reveal ? ' reveal' : ''}"><div class="feat__copy">
+            <p class="eyebrow"><span class="mono">${pad(i + 1)} / ${pad(n)}</span> <span class="eyebrow__sep">/</span> ${label} <span class="eyebrow__sep">/</span> ${esc(gameOf(m.game).name)}</p>
             <h2 class="display feat__title${m.art.titled ? ' sr' : ''}">${esc(m.heroTitle)}</h2>
             <p class="hero__lede">${esc(m.tagline)}</p>
             <div class="hero__meta">${status(m)}<span class="mono">${ver(m.version)}</span><span class="mono">${T('updated', dot(m.updated))}</span></div>
@@ -107,8 +100,29 @@
               ${m.video ? `<a class="btn btn--ghost" href="#mod-${m.slug}--video">${T('home.video')}${m.video.duration ? ` <span class="mono">${esc(m.video.duration)}</span>` : ''}</a>` : ''}
             </div>
           </div></div>
-        </article>`).join('')}
-      </div>
+        </article>`;
+    // newest 5, at most 3 per mod (one busy mod must not fill the whole list)
+    const perMod = new Map();
+    const releases = allReleases().filter(r => { const n = (perMod.get(r.mod) || 0) + 1; perMod.set(r.mod, n); return n <= 3; }).slice(0, 5);
+    const mods = D.mods.slice().sort(byUpdated);
+
+    app.innerHTML = `
+    <div class="page">
+      <h1 class="sr">${T('meta.title')}</h1>
+      ${spot.length ? `
+      <div class="spot${spot.length > 1 ? ' spot--multi' : ''}" role="region" aria-label="${T('home.spotlightList')}"${spot.length > 1 ? ' aria-roledescription="carousel"' : ''}>
+        <div class="spot__track" data-spot-track>${spot.map((m, i) => featHtml(m, i, spot.length, T('home.spotlight'), false)).join('')}</div>
+        ${spot.length > 1 ? `
+        <div class="spot__nav">
+          <button type="button" class="spot__arrow" data-spot-prev aria-label="${T('spot.prev')}">←</button>
+          <div class="spot__dots">${spot.map((m, i) => `<button type="button" class="spot__dot" data-spot-dot="${i}" aria-label="${esc(m.title)}"><i></i></button>`).join('')}</div>
+          <button type="button" class="spot__arrow" data-spot-next aria-label="${T('spot.next')}">→</button>
+        </div>` : ''}
+      </div>` : ''}
+      ${featured.length ? `
+      <div class="feats" role="region" aria-label="${T('home.featuredList')}">
+        ${featured.map((m, i) => featHtml(m, i, featured.length, T('home.featured'), spot.length || i)).join('')}
+      </div>` : ''}
 
       <section class="section wrap">
         ${shead('01', T('home.latest'), '#releases', T('home.allReleases'))}
@@ -132,6 +146,45 @@
         </div>
       </section>
     </div>`;
+    const sp = $('.spot--multi', app);
+    if (sp) setupSpot(sp);
+  }
+
+  /* Spotlight: one screen that slides between mods — arrows / dots on PC, swipe on phones, and it moves on by
+     itself every 7 s (stops while the pointer or keyboard focus is on it, and for reduced motion). */
+  function setupSpot(root) {
+    const track = $('[data-spot-track]', root), slides = [...track.children], dots = $$('[data-spot-dot]', root);
+    const n = slides.length;
+    let idx = 0, timer = 0, hold = false;
+    $$('img', track).forEach(img => { img.loading = 'eager'; });   // slides off to the side are loaded up front
+    function go(i) {
+      idx = (i + n) % n;
+      track.style.transform = `translateX(${-idx * 100}%)`;
+      slides.forEach((s, k) => { const on = k === idx; s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.inert = !on; });
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === idx ? 'true' : 'false'));
+    }
+    function restart() { clearInterval(timer); if (!reduceMotion && !hold) timer = setInterval(() => go(idx + 1), 7000); }
+    const step = d => { go(idx + d); restart(); };
+    $('[data-spot-prev]', root).addEventListener('click', () => step(-1));
+    $('[data-spot-next]', root).addEventListener('click', () => step(1));
+    dots.forEach((d, k) => d.addEventListener('click', () => { go(k); restart(); }));
+    root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    const pause = on => { hold = on; restart(); };
+    root.addEventListener('mouseenter', () => pause(true));
+    root.addEventListener('mouseleave', () => pause(false));
+    root.addEventListener('focusin', () => pause(true));
+    root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) pause(false); });
+    let sw = null;
+    root.addEventListener('touchstart', e => { sw = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    root.addEventListener('touchend', e => {
+      if (!sw) return;
+      const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+      sw = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    go(0); restart();
+    onCleanup(() => clearInterval(timer));
   }
 
   /* ----- Mods catalog ----- */

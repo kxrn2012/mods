@@ -37,6 +37,8 @@
       'devBuild': 'Dev build',
 
       'home.featured': 'Featured project', 'home.featuredList': 'Featured projects',
+      'home.spotlight': 'Spotlight', 'home.spotlightList': 'Spotlight projects',
+      'spot.prev': 'Previous project', 'spot.next': 'Next project',
       'home.view': 'View project', 'home.video': 'Watch video',
       'home.latest': 'Latest releases', 'home.allReleases': 'All releases',
       'home.allMods': 'All mods', 'home.browse': 'Browse &amp; filter',
@@ -117,6 +119,8 @@
       'devBuild': '개발 빌드',
 
       'home.featured': '대표 프로젝트', 'home.featuredList': '대표 프로젝트 목록',
+      'home.spotlight': '주목할 프로젝트', 'home.spotlightList': '주목할 프로젝트 목록',
+      'spot.prev': '이전 프로젝트', 'spot.next': '다음 프로젝트',
       'home.view': '자세히 보기', 'home.video': '영상 보기',
       'home.latest': '최신 릴리스', 'home.allReleases': '전체 릴리스',
       'home.allMods': '전체 모드', 'home.browse': '찾아보기·필터',
