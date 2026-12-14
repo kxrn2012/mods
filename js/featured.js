@@ -2,6 +2,8 @@
    Edited with admin.html — saving there rewrites this file. */
 window.KXRN_FEATURED = [
   'veronica_reworked',
+  'ashley-armor-everywear',
   'crosshair-requiem',
-  'rebind-skip-y'
+  're2-crosshair-re4',
+  'real-infinite-ammo'
 ];
