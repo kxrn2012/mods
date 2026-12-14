@@ -168,12 +168,12 @@
 
   const scenes = { corridor, hall, field };
 
-  // Lighter copies made by tools/build_site.py before each upload: assets/opt/<slug>/<name>-800.webp / -1600.webp.
+  // Lighter copies made by tools/build_site.py before each upload: assets/opt/<slug>/<name>-800.webp / -full.webp (original resolution).
   // `size` 'sm' = cards, thumbnails, gallery; 'lg' = hero and the screenshot viewer. If the copy is missing
   // (a picture just added in the admin), the <img> falls back to the original file.
   function optSrc(src, size) {
     const m = size && /^assets\/mods\/([^/]+)\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
-    return m ? `assets/opt/${m[1]}/${m[2]}-${size === 'lg' ? 1600 : 800}.webp` : src;
+    return m ? `assets/opt/${m[1]}/${m[2]}-${size === 'lg' ? 'full' : 800}.webp` : src;
   }
 
   function render(spec, alt, size) {
