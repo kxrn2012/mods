@@ -2,11 +2,11 @@
    KXRN_FEATURED = the big screens stacked under it, top to bottom. Mod slugs from js/mods.js; a mod may be in both.
    Edited with admin.html — saving there rewrites this file. */
 window.KXRN_SPOTLIGHT = [
-  'veronica_reworked',
-  'ashley-armor-everywear',
-  'crosshair-requiem'
+  'veronica_reworked'
 ];
 window.KXRN_FEATURED = [
+  'ashley-armor-everywear',
+  'crosshair-requiem',
   're2-crosshair-re4',
   'real-infinite-ammo'
 ];
