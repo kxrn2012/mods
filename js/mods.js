@@ -310,8 +310,8 @@ window.KXRN.mods = [
     "heroTitle": "Ashley Armor EveryWEAR",
     "game": "re4",
     "status": "released",
-    "version": "1.1.1",
-    "updated": "2026-11-09",
+    "version": "1.2",
+    "updated": "2026-12-21",
     "tagline": "Armor protection for every Ashley outfit.",
     "summary": "Ashley keeps the armor’s protection in any costume — no more swapping armor-replacement outfit mods.",
     "description": [
@@ -379,7 +379,7 @@ window.KXRN.mods = [
         "version": "1.2",
         "date": "2026-12-21",
         "notes": [
-          "Improvement and Improvement",
+          "Feature improvements and enhancements",
           "Performance optimization"
         ]
       },
