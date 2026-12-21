@@ -124,6 +124,9 @@ window.KXRN_KO = {
       "즉시 탈출",
       "피해 차단"
     ],
+    "requirements": [
+      "REFramework v1.5.9.1"
+    ],
     "install": [
       {
         "title": "모드 풀기",
@@ -135,6 +138,10 @@ window.KXRN_KO = {
       }
     ],
     "changelog": {
+      "1.2": [
+        "기능 개선 및 향상",
+        "성능 최적화"
+      ],
       "1.1.1": [
         "버그 수정"
       ],

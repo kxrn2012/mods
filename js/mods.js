@@ -376,6 +376,14 @@ window.KXRN.mods = [
     ],
     "changelog": [
       {
+        "version": "1.2",
+        "date": "2026-12-21",
+        "notes": [
+          "Improvement and Improvement",
+          "Performance optimization"
+        ]
+      },
+      {
         "version": "1.1.1",
         "date": "2026-11-09",
         "notes": [
@@ -386,7 +394,7 @@ window.KXRN.mods = [
         "version": "1.1",
         "date": null,
         "notes": [
-          "Bug fixes",
+          "Bug fix",
           "Added support for Fluffy Mod Manager"
         ]
       },
