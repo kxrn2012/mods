@@ -145,8 +145,8 @@ window.KXRN.mods = [
     "heroTitle": "Crosshair Requiem",
     "game": "re9",
     "status": "released",
-    "version": "1.0",
-    "updated": "2026-11-11",
+    "version": "1.1",
+    "updated": "2026-12-23",
     "tagline": "RE2-style crosshairs for Resident Evil Requiem, with optional Instant Focus.",
     "summary": "RE2-style crosshairs and center dots, chosen per weapon, with optional Instant Focus.",
     "description": [
@@ -169,7 +169,15 @@ window.KXRN.mods = [
       },
       {
         "title": "Optional Instant Focus",
-        "text": "Instant Focus can be turned on for immediate full aim focus."
+        "text": "Speeds up aim focus and keeps it from dropping while you move, turn the camera or fire. Off by default."
+      },
+      {
+        "title": "Rifle Scope Color Edit",
+        "text": "Change the color of the rifle scope’s center dot with RGB sliders or five presets. Off by default."
+      },
+      {
+        "title": "Dot Sight Reticle in First Person",
+        "text": "Shows the standard crosshair when aiming in first person, even with a dot sight equipped. Off by default."
       }
     ],
     "art": {
@@ -187,12 +195,20 @@ window.KXRN.mods = [
         "caption": "Event scenes supported"
       },
       {
+        "src": "assets/mods/crosshair-requiem/06.jpg",
+        "caption": "First person: dot sight reticle (optional)"
+      },
+      {
         "src": "assets/mods/crosshair-requiem/03.jpg",
         "caption": "Grace supported"
       },
       {
         "src": "assets/mods/crosshair-requiem/04.jpg",
         "caption": "Reticle / center dot color sync"
+      },
+      {
+        "src": "assets/mods/crosshair-requiem/07.gif",
+        "caption": "Rifle Scope Color Edit (optional)"
       },
       {
         "src": "assets/mods/crosshair-requiem/05.gif",
@@ -215,10 +231,18 @@ window.KXRN.mods = [
       {
         "title": "Manual installation",
         "text": "Or extract the reframework folder from the archive into the Resident Evil Requiem game folder.",
-        "code": "reframework/autorun/RE9_Crosshair.lua"
+        "code": "reframework/autorun/Crosshair_Requiem.lua"
       }
     ],
     "changelog": [
+      {
+        "version": "1.1",
+        "date": "2026-12-23",
+        "notes": [
+          "Rifle Scope Color Edit",
+          "Dot Sight Reticle in First Person"
+        ]
+      },
       {
         "version": "1.0",
         "date": "2026-11-11",

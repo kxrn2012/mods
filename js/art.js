@@ -172,7 +172,7 @@
   // `size` 'sm' = cards, thumbnails, gallery; 'lg' = hero and the screenshot viewer. If the copy is missing
   // (a picture just added in the admin), the <img> falls back to the original file.
   function optSrc(src, size) {
-    const m = size && /^assets\/mods\/([^/]+)\/([^/]+)\.(jpe?g|png|webp)$/i.exec(src);
+    const m = size && /^assets\/mods\/([^/]+)\/([^/]+)\.(jpe?g|png|webp|gif)$/i.exec(src);
     return m ? `assets/opt/${m[1]}/${m[2]}-${size === 'lg' ? 'full' : 800}.webp` : src;
   }
 
