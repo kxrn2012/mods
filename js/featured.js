@@ -5,8 +5,8 @@ window.KXRN_SPOTLIGHT = [
   'veronica_reworked'
 ];
 window.KXRN_FEATURED = [
-  'ashley-armor-everywear',
   'crosshair-requiem',
+  'ashley-armor-everywear',
   're2-crosshair-re4',
   'real-infinite-ammo'
 ];
