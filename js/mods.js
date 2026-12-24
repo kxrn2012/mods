@@ -7,7 +7,7 @@ window.KXRN.mods = [
     "heroTitle": "RE4 LAYOUT control fix",
     "game": "re9",
     "status": "released",
-    "version": "1.0",
+    "version": "1.1",
     "updated": "2026-12-25",
     "tagline": "RE4-style quick slots and item menu for Resident Evil Requiem.",
     "summary": "Two slots on Up, a movable light shortcut, a cross HUD for keyboard and mouse, and RE4 item menu order.",
@@ -92,6 +92,13 @@ window.KXRN.mods = [
       }
     ],
     "changelog": [
+      {
+        "version": "1.1",
+        "date": "2026-12-25",
+        "notes": [
+          "Optimizations and improvements"
+        ]
+      },
       {
         "version": "1.0",
         "date": "2026-12-25",
