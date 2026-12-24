@@ -1,6 +1,64 @@
 /* KXRN mods, Korean text (keys = mod slug). Written by admin.html: edit mods there.
    Arrays follow js/mods.js order; changelog notes are keyed by version; missing = English. */
 window.KXRN_KO = {
+  "re4-layout-control-fix": {
+    "tagline": "바이오하자드 레퀴엠의 퀵슬롯과 아이템 메뉴를 RE4 방식으로.",
+    "summary": "상단 두 칸, 옮길 수 있는 조명 숏컷, 키보드·마우스 십자 HUD, RE4 순서의 아이템 메뉴.",
+    "description": [
+      "RE4 LAYOUT control fix는 바이오하자드 레퀴엠의 퀵슬롯과 아이템 메뉴를 RE4 리메이크에 가깝게 바꾸는 모드입니다.",
+      "RE4 리메이크와 레퀴엠을 번갈아 하면 조작이 바로 어색해집니다. 상단은 조명 전용이고, 방향을 눌러도 첫 번째 칸이 안 나올 때가 있고, 아이템 메뉴에서는 숏컷 등록이 장비하기보다 위에 있습니다. 이 모드는 그 부분을 RE4처럼 바꿉니다.",
+      "기능별로 REFramework 메뉴에서 따로 켜고 끌 수 있습니다. 상단 두 칸과 조명 숏컷은 기본으로 켜져 있고, 선택 기능은 직접 켜야 적용됩니다. 모드 메뉴는 게임 언어를 따릅니다."
+    ],
+    "features": [
+      {
+        "title": "퀵슬롯 확장",
+        "text": "상단도 다른 방향처럼 두 칸이 됩니다. 두 칸 모두 아이템을 등록할 수 있습니다."
+      },
+      {
+        "title": "조명 숏컷 이동",
+        "text": "조명을 8칸 중 아무 칸으로나 옮길 수 있습니다. 인벤토리에서 R3, 손전등 키 또는 휠 클릭을 누른 뒤 칸을 고릅니다."
+      },
+      {
+        "title": "처음 누르면 첫 번째 칸",
+        "text": "패드에서 방향을 처음 누르면 항상 그 방향의 첫 번째 칸을 고릅니다. 기본은 꺼져 있습니다."
+      },
+      {
+        "title": "RE4처럼 이동",
+        "text": "숏컷 등록 화면에서 커서가 한 칸씩 움직입니다. 기본은 꺼져 있습니다."
+      },
+      {
+        "title": "키보드·마우스 십자 HUD",
+        "text": "목록 대신 십자 모양 퀵슬롯을 RE4 숫자키 배치로 표시합니다. 기본은 꺼져 있습니다."
+      },
+      {
+        "title": "아이템 메뉴 순서",
+        "text": "아이템 메뉴를 RE4 순서나 직접 정한 순서로 정렬합니다. 기본은 꺼져 있습니다."
+      }
+    ],
+    "captions": [
+      "퀵슬롯 확장: 상단 두 칸",
+      "조명 숏컷 이동: 8칸 중 아무 칸",
+      "키보드·마우스: 목록(기본) 또는 십자 HUD(선택)",
+      "아이템 메뉴 순서: RE4 순서 또는 직접 지정 (선택)",
+      "처음 누르면 첫 번째 칸 (패드, 선택)",
+      "숏컷 등록 화면에서 RE4처럼 이동 (선택)"
+    ],
+    "install": [
+      {
+        "title": "Fluffy Mod Manager",
+        "text": "내려받은 압축 파일을 Fluffy Mod Manager로 설치합니다."
+      },
+      {
+        "title": "직접 설치",
+        "text": "또는 압축 파일 안의 reframework 폴더를 바이오하자드 레퀴엠 게임 폴더에 풀어 넣습니다."
+      }
+    ],
+    "changelog": {
+      "1.0": [
+        "출시"
+      ]
+    }
+  },
   "crosshair-requiem": {
     "tagline": "바이오하자드 레퀴엠에 RE2 스타일 크로스헤어를. Instant Focus는 선택.",
     "summary": "무기별로 적용되는 RE2 스타일 크로스헤어와 중앙 점, 선택형 Instant Focus.",

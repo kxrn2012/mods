@@ -2,6 +2,106 @@
    Korean text: js/mods.ko.js. Featured order: js/featured.js. */
 window.KXRN.mods = [
   {
+    "slug": "re4-layout-control-fix",
+    "title": "RE4 LAYOUT control fix",
+    "heroTitle": "RE4 LAYOUT control fix",
+    "game": "re9",
+    "status": "released",
+    "version": "1.0",
+    "updated": "2026-12-25",
+    "tagline": "RE4-style quick slots and item menu for Resident Evil Requiem.",
+    "summary": "Two slots on Up, a movable light shortcut, a cross HUD for keyboard and mouse, and RE4 item menu order.",
+    "description": [
+      "RE4 LAYOUT control fix brings the quick slots and the item menu of Resident Evil Requiem closer to RE4 Remake.",
+      "If you go back and forth between RE4 Remake and Requiem, the controls feel off right away. Up is reserved for the light, a direction does not always pick its first slot, and the item menu puts Register Shortcut above Equip. This mod changes those parts to work like RE4.",
+      "Each part can be turned on or off separately in the REFramework menu. The two extra slots and the light shortcut are on by default; the optional parts are not applied until you turn them on. The mod menu follows the game language."
+    ],
+    "features": [
+      {
+        "title": "Extended Quick Slots",
+        "text": "Up gets two slots like every other direction. Items can be assigned to both."
+      },
+      {
+        "title": "Movable Light Shortcut",
+        "text": "The light can be moved to any of the 8 slots. Open the inventory, press R3, the flashlight key or the mouse wheel button, then pick a slot."
+      },
+      {
+        "title": "First Press, First Slot",
+        "text": "On gamepad, the first press of a direction always picks its first slot. Off by default."
+      },
+      {
+        "title": "Move Like RE4",
+        "text": "On the shortcut screen, the cursor moves one slot at a time. Off by default."
+      },
+      {
+        "title": "Cross HUD for Keyboard and Mouse",
+        "text": "Shows the cross-shaped quick slots instead of the list, with the RE4 number key layout. Off by default."
+      },
+      {
+        "title": "Item Menu Order",
+        "text": "Sorts the item menu in RE4 order or in your own order. Off by default."
+      }
+    ],
+    "art": {
+      "src": "assets/mods/re4-layout-control-fix/key.jpg",
+      "titled": true
+    },
+    "video": null,
+    "screenshots": [
+      {
+        "src": "assets/mods/re4-layout-control-fix/01.jpg",
+        "caption": "Extended Quick Slots: two slots on Up"
+      },
+      {
+        "src": "assets/mods/re4-layout-control-fix/02.jpg",
+        "caption": "Movable Light Shortcut: any of the 8 slots"
+      },
+      {
+        "src": "assets/mods/re4-layout-control-fix/03.jpg",
+        "caption": "Keyboard and mouse: list (default) or cross HUD (optional)"
+      },
+      {
+        "src": "assets/mods/re4-layout-control-fix/04.jpg",
+        "caption": "Item Menu Order: RE4 order or your own (optional)"
+      },
+      {
+        "src": "assets/mods/re4-layout-control-fix/05.jpg",
+        "caption": "First Press, First Slot (gamepad, optional)"
+      },
+      {
+        "src": "assets/mods/re4-layout-control-fix/06.gif",
+        "caption": "Move Like RE4 on the shortcut screen (optional)"
+      }
+    ],
+    "download": {
+      "source": "Nexus Mods"
+    },
+    "nexus": "https://www.nexusmods.com/residentevilrequiem/mods/3523",
+    "requirements": [
+      "REFramework Nightly 01466"
+    ],
+    "install": [
+      {
+        "title": "Fluffy Mod Manager",
+        "text": "Install the downloaded archive with Fluffy Mod Manager."
+      },
+      {
+        "title": "Manual installation",
+        "text": "Or extract the reframework folder from the archive into the Resident Evil Requiem game folder.",
+        "code": "reframework/autorun/RE4_LAYOUT_control_fix.lua"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0",
+        "date": "2026-12-25",
+        "notes": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "veronica_reworked",
     "title": "Veronica RE:Worked",
     "heroTitle": "Veronica RE:Worked",
