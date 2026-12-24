@@ -14,32 +14,24 @@ window.KXRN.mods = [
     "description": [
       "RE4 LAYOUT control fix brings the quick slots and the item menu of Resident Evil Requiem closer to RE4 Remake.",
       "If you go back and forth between RE4 Remake and Requiem, the controls feel off right away. Up is reserved for the light, a direction does not always pick its first slot, and the item menu puts Register Shortcut above Equip. This mod changes those parts to work like RE4.",
-      "Each part can be turned on or off separately in the REFramework menu. The two extra slots and the light shortcut are on by default; the optional parts are not applied until you turn them on. The mod menu follows the game language."
+      "Each part can be turned on or off separately in the REFramework menu. Extended quick slots and Edit context menu are on by default, but the item menu keeps its original order until you turn on Apply RE4 order or change the order in Manual editing. The optional parts are off until you turn them on. The mod menu follows the game language."
     ],
     "features": [
       {
         "title": "Extended Quick Slots",
-        "text": "Up gets two slots like every other direction. Items can be assigned to both."
+        "text": "Up gets two slots like every other direction, and items can be assigned to both. The light can be moved to any of the 8 slots: open the inventory, press R3, the flashlight key or the mouse wheel button, then pick a slot. The light slot is remembered for each save."
       },
       {
-        "title": "Movable Light Shortcut",
-        "text": "The light can be moved to any of the 8 slots. Open the inventory, press R3, the flashlight key or the mouse wheel button, then pick a slot."
+        "title": "RE4-Style Quick Slot Input (optional)",
+        "text": "On gamepad, the first press of a direction always picks its first slot. Press again while the quick slots are shown to switch between the two. On the Register Shortcut screen, the cursor moves one slot at a time."
       },
       {
-        "title": "First Press, First Slot",
-        "text": "On gamepad, the first press of a direction always picks its first slot. Off by default."
+        "title": "RE4-Style Cross HUD for Keyboard and Mouse (optional)",
+        "text": "Shows the cross-shaped quick slots instead of the list, with the RE4 number key layout: 1 to 4 for the first slots, 5 to 8 for the second slots. Press a first slot key twice quickly to equip the item in its second slot."
       },
       {
-        "title": "Move Like RE4",
-        "text": "On the shortcut screen, the cursor moves one slot at a time. Off by default."
-      },
-      {
-        "title": "Cross HUD for Keyboard and Mouse",
-        "text": "Shows the cross-shaped quick slots instead of the list, with the RE4 number key layout. Off by default."
-      },
-      {
-        "title": "Item Menu Order",
-        "text": "Sorts the item menu in RE4 order or in your own order. Off by default."
+        "title": "Edit Context Menu",
+        "text": "Sorts the item menu in RE4 order or in your own order. Apply RE4 order sorts all 13 item categories at once, and Manual editing sets the order for each category. No command is added or removed."
       }
     ],
     "art": {
@@ -53,24 +45,28 @@ window.KXRN.mods = [
         "caption": "Extended Quick Slots: two slots on Up"
       },
       {
-        "src": "assets/mods/re4-layout-control-fix/02.jpg",
-        "caption": "Movable Light Shortcut: any of the 8 slots"
+        "src": "assets/mods/re4-layout-control-fix/02.gif",
+        "caption": "Movable Light Shortcut: any of the 8 slots, assigned from the inventory"
       },
       {
         "src": "assets/mods/re4-layout-control-fix/03.jpg",
-        "caption": "Keyboard and mouse: list (default) or cross HUD (optional)"
+        "caption": "Keyboard and mouse: list (vanilla) or cross HUD (optional)"
       },
       {
         "src": "assets/mods/re4-layout-control-fix/04.jpg",
-        "caption": "Item Menu Order: RE4 order or your own (optional)"
+        "caption": "Edit Context Menu: RE4 order or your own (optional)"
       },
       {
-        "src": "assets/mods/re4-layout-control-fix/05.jpg",
-        "caption": "First Press, First Slot (gamepad, optional)"
+        "src": "assets/mods/re4-layout-control-fix/05.gif",
+        "caption": "RE4-style quick slot input (gamepad, optional)"
       },
       {
         "src": "assets/mods/re4-layout-control-fix/06.gif",
-        "caption": "Move Like RE4 on the shortcut screen (optional)"
+        "caption": "RE4-style quick slot input on the Register Shortcut screen (optional)"
+      },
+      {
+        "src": "assets/mods/re4-layout-control-fix/07.jpg",
+        "caption": "Default settings in the REFramework menu"
       }
     ],
     "download": {
