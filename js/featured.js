@@ -5,6 +5,7 @@ window.KXRN_SPOTLIGHT = [
   'veronica_reworked'
 ];
 window.KXRN_FEATURED = [
+  're4-layout-control-fix',
   'crosshair-requiem',
   'ashley-armor-everywear',
   're2-crosshair-re4',
