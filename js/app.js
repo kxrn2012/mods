@@ -503,10 +503,10 @@
   }
 
   // `download.url` (GitHub releases page) opens directly; mods hosted on Nexus link straight to the Files tab;
-  // Share link: kxrn.dev/m/<slug>/ (Korean page: .../ko/) is a small page made by tools/build_site.py whose
+  // Share link: kxrn.dev/m/<slug>/ (other languages: .../ko/, .../ja/, ...) is a small page made by tools/build_site.py whose
   // <meta> tags give X, Discord and Reddit this mod's own preview card; it then opens #mod-<slug> here.
   function copyShareLink(m) {
-    const url = `https://kxrn.dev/m/${m.slug}/${I18N.lang === 'ko' ? 'ko/' : ''}`;
+    const url = `https://kxrn.dev/m/${m.slug}/${I18N.lang === 'en' ? '' : I18N.lang + '/'}`;
     const done = () => toast(T('share.copied'));
     const fallback = () => {
       const ta = document.createElement('textarea');
@@ -633,13 +633,11 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 3200);
   }
 
+  const langPick = document.querySelector('[data-lang-select]');
+  langPick.addEventListener('change', () => { const y = window.scrollY; I18N.set(langPick.value, true); route(); window.scrollTo(0, y); });
+
   document.addEventListener('click', e => {
     if (e.target.closest('.skip-link')) { e.preventDefault(); app.focus(); return; }
-    const lang = e.target.closest('[data-lang]');
-    if (lang) {
-      if (lang.dataset.lang !== I18N.lang) { const y = window.scrollY; I18N.set(lang.dataset.lang, true); route(); window.scrollTo(0, y); }
-      return;
-    }
     const ext = e.target.closest('[data-ext]');
     if (ext) {
       const l = D.site.links[ext.dataset.ext];

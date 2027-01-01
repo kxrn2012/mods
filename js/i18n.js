@@ -1,9 +1,10 @@
 /*
- * KXRN — language switch (EN / KO).
+ * KXRN — language switch (EN / KO / JA / ZH / ES).
  * - UI strings live in STR below; `T(key, ...args)` returns the string for the current language.
  *   A string can be a function for values that need arguments (counts, dates).
  * - Mod content is English in mods.js; Korean overrides live in mods.ko.js (window.KXRN_KO). Both are written by admin.html.
  *   `I18N.set(lang)` swaps KXRN.mods for the localized copy, so the views keep reading KXRN.mods.
+ * - Japanese, Simplified Chinese and Latin American Spanish live in js/lang/*.js (window.KXRN_TR), keyed by the English text.
  * - Static text in index.html uses data-i18n (text), data-i18n-aria (aria-label) and data-i18n-html (innerHTML).
  * - The choice is remembered in localStorage when the browser allows it; otherwise the browser language decides.
  */
@@ -180,10 +181,23 @@
     }
   };
 
+  // Languages from js/lang/*.js.
+  const TR = window.KXRN_TR || {};
+  Object.keys(TR).forEach(l => { STR[l] = TR[l].ui; });
+  const HTML_LANG = { zh: 'zh-Hans', es: 'es-419' };
+
+  // First visit: browser language. Traditional Chinese readers get English, as the Chinese text is Simplified.
+  function guess() {
+    const n = (navigator.language || '').toLowerCase();
+    if (/^zh-(tw|hk|mo|hant)/.test(n)) return 'en';
+    const l = n.split('-')[0];
+    return STR[l] ? l : 'en';
+  }
+
   const KEY = 'kxrn-lang';
   let lang = 'en';
   try { lang = localStorage.getItem(KEY) || ''; } catch (_) { lang = ''; }
-  if (!STR[lang]) lang = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
+  if (!STR[lang]) lang = guess();
 
   // Mods hidden in the admin (hidden: true) stay in js/mods.js but never reach the site views.
   const base = window.KXRN.mods.filter(m => !m.hidden);
@@ -191,6 +205,7 @@
 
   // Korean overrides: arrays follow mods.js order; changelog notes are keyed by version; missing = English.
   function localize(m) {
+    if (TR[lang]) return translate(m, TR[lang].text);
     const o = lang === 'ko' && window.KXRN_KO && window.KXRN_KO[m.slug];
     if (!o) return m;
     const pick = (arr, i, key) => (arr && arr[i] && arr[i][key]) || null;
@@ -209,6 +224,21 @@
     });
   }
 
+  // Other languages: each English text is looked up in the language file; missing = English.
+  function translate(m, dict) {
+    const t = s => (s && dict[s]) || s;
+    return Object.assign({}, m, {
+      heroTitle: t(m.heroTitle), tagline: t(m.tagline), summary: t(m.summary),
+      description: m.description.map(t), requirements: m.requirements.map(t),
+      features: m.features.map(f => ({ title: t(f.title), text: t(f.text) })),
+      install: m.install.map(s => Object.assign({}, s, { title: t(s.title), text: t(s.text) })),
+      progress: m.progress && m.progress.map(p => Object.assign({}, p, { label: t(p.label) })),
+      video: m.video && Object.assign({}, m.video, { title: t(m.video.title) }),
+      screenshots: m.screenshots.map(s => Object.assign({}, s, { caption: t(s.caption) })),
+      changelog: m.changelog.map(c => Object.assign({}, c, { notes: c.notes.map(t) }))
+    });
+  }
+
   function T(key, ...args) {
     const v = key in STR[lang] ? STR[lang][key] : STR.en[key];
     return typeof v === 'function' ? v(...args) : v;
@@ -216,13 +246,14 @@
 
   // Static text in index.html.
   function applyStatic() {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = HTML_LANG[lang] || lang;
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = T(el.dataset.i18nHtml); });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', T(el.dataset.i18nAria)); });
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.content = T('meta.desc');
-    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    const pick = document.querySelector('[data-lang-select]');
+    if (pick) pick.value = lang;
   }
 
   function set(next, save) {
@@ -234,13 +265,14 @@
     applyStatic();
   }
 
-  // Mods page search: one text per mod in both languages, so an English or a Korean word finds it on either page.
+  // Mods page search: one text per mod in every language, so a word in any of them finds it on any page.
   const searchText = {};
   base.forEach(m => {
     const o = (window.KXRN_KO && window.KXRN_KO[m.slug]) || {};
     const g = baseGames.find(x => x.id === m.game) || {};
-    searchText[m.slug] = [m.title, m.heroTitle, m.tagline, m.summary, g.name, g.ko, g.abbr, m.slug.replace(/[-_]/g, ' '),
-      ...(m.features || []).map(f => f.title), o.heroTitle, o.tagline, o.summary, ...(o.features || []).map(f => f && f.title)]
+    searchText[m.slug] = [m.title, m.heroTitle, m.tagline, m.summary, g.name, g.ko, g.ja, g.zh, g.es, g.abbr, m.slug.replace(/[-_]/g, ' '),
+      ...(m.features || []).map(f => f.title), o.heroTitle, o.tagline, o.summary, ...(o.features || []).map(f => f && f.title),
+      ...Object.values(TR).flatMap(l => [m.heroTitle, m.tagline, m.summary, ...(m.features || []).map(f => f.title)].map(s => l.text[s]))]
       .filter(Boolean).join(' ').toLowerCase();
   });
 

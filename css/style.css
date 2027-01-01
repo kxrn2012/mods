@@ -107,19 +107,28 @@ ul, ol { list-style: none; }
 .nav a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; }
 .nav .ext { color: var(--dim); }
 .nav__sep { width: 1px; height: 14px; background: var(--line-2); }
-/* language switch: KO / EN */
-.lang { display: flex; align-items: center; gap: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; }
-.lang button { position: relative; min-width: 30px; padding: 7px 8px; color: var(--dim); transition: color .2s; }
-.lang button:hover, .lang button[aria-pressed="true"] { color: #fff; }
-/* selected language: underline as well as colour, same mark as the active nav link */
-.lang button[aria-pressed="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 3px; height: 1px; background: #fff; }
-.lang span { color: var(--line-2); }
+/* language switch */
+.lang select { height: 34px; padding: 0 24px 0 10px; color: var(--muted); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 8px center; border: 1px solid var(--line-2); border-radius: 0; font-size: 12px; appearance: none; cursor: pointer; transition: color .2s; }
+.lang select:hover, .lang select:focus-visible { color: #fff; }
+.lang option { color: #fff; background: #141414; }
+/* Japanese and Chinese: their own fonts, so shared characters keep the right shapes */
+html:lang(ja) { --f-cjk: "Hiragino Sans", "Noto Sans JP", "Meiryo", "Yu Gothic"; }
+html:lang(zh) { --f-cjk: "Microsoft YaHei", "PingFang SC", "Noto Sans SC"; }
+html:is(:lang(ja), :lang(zh)) {
+  --f-body: "Archivo", var(--f-cjk), system-ui, sans-serif;
+  --f-display: "Archivo", var(--f-cjk), sans-serif;
+  --f-mono: "JetBrains Mono", var(--f-cjk), monospace;
+}
+html:lang(ja) body { line-break: strict; overflow-wrap: anywhere; }
+html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+/* Spanish capitals carry accents, so headings need a little more line height */
+html:lang(es) .display { line-height: 1; }
 /* Korean: break lines between words, and tone down the wide tracking meant for Latin capitals */
 html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
-html:lang(ko) .eyebrow, html:lang(ko) .footer__label, html:lang(ko) .panel__label, html:lang(ko) .specs dt, html:lang(ko) .card__game { letter-spacing: .04em; }
-/* Korean: Hangul in the 10–11px mono labels loses strokes, so those labels go up to 12px */
-html:lang(ko) :is(.tag, .status, .btn--dl .btn__s, .cta .mono, .footer__label, .seg button, .mlist__head, .crumbs, .video__embed .mono, .sub-label, .copy, .pitem .mono, .scard .mono, .panel__label, .specs dt, .pager__item .mono) { font-size: 12px; }
-html:lang(ko) .display { letter-spacing: -.02em; line-height: 1.05; }
+html:is(:lang(ko), :lang(ja), :lang(zh)) .eyebrow, html:is(:lang(ko), :lang(ja), :lang(zh)) .footer__label, html:is(:lang(ko), :lang(ja), :lang(zh)) .panel__label, html:is(:lang(ko), :lang(ja), :lang(zh)) .specs dt, html:is(:lang(ko), :lang(ja), :lang(zh)) .card__game { letter-spacing: .04em; }
+/* Korean, Japanese, Chinese: characters in the 10–11px mono labels lose strokes, so those labels go up to 12px */
+html:is(:lang(ko), :lang(ja), :lang(zh)) :is(.tag, .status, .btn--dl .btn__s, .cta .mono, .footer__label, .seg button, .mlist__head, .crumbs, .video__embed .mono, .sub-label, .copy, .pitem .mono, .scard .mono, .panel__label, .specs dt, .pager__item .mono) { font-size: 12px; }
+html:is(:lang(ko), :lang(ja), :lang(zh)) .display { letter-spacing: -.02em; line-height: 1.05; }
 .menu-btn { display: none; align-items: center; gap: 10px; height: 40px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; flex: none; }
 .brand__mark { white-space: nowrap; }
 .menu-btn i { width: 18px; height: 8px; border-top: 1px solid #fff; border-bottom: 1px solid #fff; transition: transform .2s; }
